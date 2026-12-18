@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>MAIB · Renan Mocelin</title>
+    <link>https://www.maib.com.br/en/blog</link>
+    <description>Renan Mocelin writes about AI engineering, automation, Claude Code, and the projects he builds at MAIB.</description>
+    <language>en</language>
+    <atom:link href="https://www.maib.com.br/api/rss/en.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Tue, 21 Jul 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>How an AI coordinates my coding agents</title>
+      <link>https://www.maib.com.br/en/blog/ai-as-po</link>
+      <guid isPermaLink="true">https://www.maib.com.br/en/blog/ai-as-po</guid>
+      <pubDate>Tue, 21 Jul 2026 00:00:00 GMT</pubDate>
+      <description>My workflow with Orca, worktrees, skills, and MCPs, while review and merges stay human.</description>
+      <dc:creator>Renan Mocelin</dc:creator>
+      <category>orca</category>
+      <category>claude-code</category>
+      <category>workflow</category>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>How I check contrast in OKLCH</title>
+      <link>https://www.maib.com.br/en/blog/oklch-contrast</link>
+      <guid isPermaLink="true">https://www.maib.com.br/en/blog/oklch-contrast</guid>
+      <pubDate>Tue, 30 Jun 2026 00:00:00 GMT</pubDate>
+      <description>The script that converts the site&apos;s color tokens to sRGB luminance and checks them against WCAG contrast thresholds.</description>
+      <dc:creator>Renan Mocelin</dc:creator>
+      <category>design-system</category>
+      <category>a11y</category>
+    </item>
+    <item>
+      <title>How I check an agent&apos;s work</title>
+      <link>https://www.maib.com.br/en/blog/report-is-never-proof</link>
+      <guid isPermaLink="true">https://www.maib.com.br/en/blog/report-is-never-proof</guid>
+      <pubDate>Tue, 30 Jun 2026 00:00:00 GMT</pubDate>
+      <description>The workflow I use to review a diff with three separate checks: code, i18n, and accessibility.</description>
+      <dc:creator>Renan Mocelin</dc:creator>
+      <category>ai</category>
+      <category>claude-code</category>
+    </item>
+    <item>
+      <title>Less context</title>
+      <link>https://www.maib.com.br/en/blog/less-context</link>
+      <guid isPermaLink="true">https://www.maib.com.br/en/blog/less-context</guid>
+      <pubDate>Thu, 25 Jun 2026 00:00:00 GMT</pubDate>
+      <description>How to give an agent what it needs without burying the important instruction in noise.</description>
+      <dc:creator>Renan Mocelin</dc:creator>
+      <category>ai</category>
+      <category>context-engineering</category>
+    </item>
+    <item>
+      <title>The second terminal</title>
+      <link>https://www.maib.com.br/en/blog/two-terminals</link>
+      <guid isPermaLink="true">https://www.maib.com.br/en/blog/two-terminals</guid>
+      <pubDate>Thu, 25 Jun 2026 00:00:00 GMT</pubDate>
+      <description>How I separate implementation and review into two Claude Code sessions to reduce mistakes and bias.</description>
+      <dc:creator>Renan Mocelin</dc:creator>
+      <category>claude-code</category>
+      <category>workflow</category>
+    </item>
+    <item>
+      <title>First commit</title>
+      <link>https://www.maib.com.br/en/blog/hello-world</link>
+      <guid isPermaLink="true">https://www.maib.com.br/en/blog/hello-world</guid>
+      <pubDate>Sun, 21 Jun 2026 00:00:00 GMT</pubDate>
+      <description>What I want to document here and how each post is published from the repository.</description>
+      <dc:creator>Renan Mocelin</dc:creator>
+      <category>meta</category>
+      <category>build-in-public</category>
+    </item>
+  </channel>
+</rss>

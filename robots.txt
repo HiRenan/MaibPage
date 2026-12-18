@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+
+Host: https://www.maib.com.br
+Sitemap: https://www.maib.com.br/sitemap.xml

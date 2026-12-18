@@ -1,0 +1,23 @@
+1:"$Sreact.fragment"
+2:I[20520,["/_next/static/chunks/1pyudihite34-.js","/_next/static/chunks/3256jw6sic7bl.js"],""]
+3:I[24170,["/_next/static/chunks/1pyudihite34-.js"],"OutletBoundary"]
+4:"$Sreact.suspense"
+8:I[24170,["/_next/static/chunks/1pyudihite34-.js"],"ViewportBoundary"]
+9:I[24170,["/_next/static/chunks/1pyudihite34-.js"],"MetadataBoundary"]
+a:I[4862,["/_next/static/chunks/1pyudihite34-.js"],"IconMark"]
+c:I[19032,["/_next/static/chunks/1pyudihite34-.js"],"default"]
+d:I[7738,["/_next/static/chunks/1pyudihite34-.js"],"default"]
+:HL["/_next/static/chunks/0s44bsjclew2g.css","style"]
+7:X
+f:X
+f:C
+0:{"buildId":"ToL-duXVpOCo3tr-4gKzj","data":[{"rsc":["$","$1","c",{"children":[["$","html",null,{"lang":"pt","children":["$","body",null,{"className":"bg-background text-foreground flex min-h-dvh flex-col items-center justify-center gap-4 px-6 text-center antialiased","children":[["$","title",null,{"children":"Página não encontrada · Page not found"}],["$","p",null,{"className":"text-muted-foreground font-mono text-sm","children":"404"}],["$","h1",null,{"className":"text-2xl font-semibold tracking-tight text-balance","children":["Página não encontrada",["$","span",null,{"lang":"en","className":"text-muted-foreground mt-1 block text-lg font-normal","children":"Page not found"}]]}],["$","$L2",null,{"href":"/","className":"text-primary duration-base ease-out-expo text-sm underline-offset-4 transition-colors hover:underline","children":["Voltar ao início ",["$","span",null,{"aria-hidden":true,"children":"·"}]," ",["$","span",null,{"lang":"en","children":"Back to home"}]]}]]}]}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0s44bsjclew2g.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/3256jw6sic7bl.js","async":true}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":"$@6","staleTime":"$7","varyParams":null},{"rsc":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L8",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L9",null,{"children":["$","$4",null,{"name":"Next.Metadata","children":[["$","link","0",{"rel":"manifest","href":"/manifest.webmanifest"}],["$","link","1",{"rel":"icon","href":"/icon.svg?icon.232r9fbhzn-7x.svg","sizes":"any","type":"image/svg+xml"}],["$","link","2",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.19o42l4ace10k.png","sizes":"180x180","type":"image/png"}],["$","$La","3",{}]]}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"isPartial":"$@b","staleTime":"$7","varyParams":null},{"rsc":["$","$1","c",{"children":[null,["$","$Lc",null,{"parallelRouterKey":"children","template":["$","$Ld",null,{}]}]]}],"isPartial":"$@e","staleTime":"$7","varyParams":"$f"},{"rsc":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/_next/static/chunks/1pyudihite34-.js","async":true}]],["$","html",null,{"children":["$","body",null,{"children":["$","$Lc",null,{"parallelRouterKey":"children","template":["$","$Ld",null,{}],"notFound":[["$","html",null,{"lang":"pt","children":["$","body",null,{"className":"bg-background text-foreground flex min-h-dvh flex-col items-center justify-center gap-4 px-6 text-center antialiased","children":[["$","title",null,{"children":"Página não encontrada · Page not found"}],["$","p",null,{"className":"text-muted-foreground font-mono text-sm","children":"404"}],["$","h1",null,{"className":"text-2xl font-semibold tracking-tight text-balance","children":["Página não encontrada",["$","span",null,{"lang":"en","className":"text-muted-foreground mt-1 block text-lg font-normal","children":"Page not found"}]]}],["$","$L2",null,{"href":"/","className":"text-primary duration-base ease-out-expo text-sm underline-offset-4 transition-colors hover:underline","children":["Voltar ao início ",["$","span",null,{"aria-hidden":true,"children":"·"}]," ",["$","span",null,{"lang":"en","children":"Back to home"}]]}]]}]}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0s44bsjclew2g.css","precedence":"next"}]]]}]}]}]]}],"isPartial":"$@10","staleTime":"$7","varyParams":null}],"isUpgradeableISRFallback":false,"a":"$@11","rootVaryParams":null,"needsRuntimeRequest":"$@12"}
+5:null
+7:300
+12:true
+7:C
+11:0
+b:"$undefined"
+e:"$undefined"
+10:"$undefined"
+6:"$undefined"

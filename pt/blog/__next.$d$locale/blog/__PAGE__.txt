@@ -1,0 +1,31 @@
+1:"$Sreact.fragment"
+2:I[98181,["/_next/static/chunks/2doioo3dy4jc8.js","/_next/static/chunks/26a1ohvjk7o-t.js","/_next/static/chunks/3ww6zxxzkeu2h.js","/_next/static/chunks/3n7wottos0l-a.js","/_next/static/chunks/2hwb-4iyt-7jy.js","/_next/static/chunks/1s6xfgo_43b06.js"],"BlogList"]
+3:I[24170,["/_next/static/chunks/2h43yq3n5o3ut.js"],"OutletBoundary"]
+4:"$Sreact.suspense"
+8:I[24170,["/_next/static/chunks/2h43yq3n5o3ut.js"],"ViewportBoundary"]
+9:I[24170,["/_next/static/chunks/2h43yq3n5o3ut.js"],"MetadataBoundary"]
+7:X
+16:X
+16:C
+0:{"buildId":"ToL-duXVpOCo3tr-4gKzj","data":[{"rsc":["$","$1","c",{"children":[["$","div",null,{"className":"mx-auto w-full px-6 sm:px-8 max-w-2xl py-16 sm:py-24","children":[["$","header",null,{"children":[["$","h1",null,{"className":"enter-rise text-foreground text-4xl font-semibold tracking-tight text-balance sm:text-5xl","children":"Blog"}],["$","p",null,{"className":"enter-rise enter-rise-2 text-muted-foreground mt-5 text-lg text-pretty","children":"Textos sobre IA, Claude Code, Codex, OpenAI e o que aprendo nos projetos da MAIB."}]]}],["$","div",null,{"className":"mt-12","children":["$","$L2",null,{"posts":[{"slug":"ai-as-po","title":"Como uma IA coordena meus agentes de código","description":"Meu fluxo com Orca, worktrees, skills e MCPs, com revisão e merge humano.","date":"2026-07-21","tags":["orca","claude-code","workflow","ai"],"readingTime":13},{"slug":"oklch-contrast","title":"Como eu confiro contraste em OKLCH","description":"O script que converte os tokens do site para luminância sRGB e confere os limites de contraste do WCAG.","date":"2026-06-30","tags":["design-system","a11y"],"readingTime":4},{"slug":"report-is-never-proof","title":"Como eu confiro o trabalho de um agente","description":"O fluxo que uso para revisar um diff com três verificações separadas: código, i18n e acessibilidade.","date":"2026-06-30","tags":["ai","claude-code"],"readingTime":3},{"slug":"less-context","title":"Menos contexto","description":"Como dar ao agente o que ele precisa sem esconder a instrução importante no meio do ruído.","date":"2026-06-25","tags":["ai","context-engineering"],"readingTime":3},{"slug":"two-terminals","title":"O segundo terminal","description":"Como separo implementação e revisão em duas sessões do Claude Code para reduzir erro e viés.","date":"2026-06-25","tags":["claude-code","workflow"],"readingTime":3},{"slug":"hello-world","title":"Primeiro commit","description":"O que quero registrar neste blog e como os posts são publicados direto do repositório.","date":"2026-06-21","tags":["meta","build-in-public"],"readingTime":1}],"tags":["a11y","ai","build-in-public","claude-code","context-engineering","design-system","meta","orca","workflow"]}]}]]}],[["$","script","script-0",{"src":"/_next/static/chunks/2hwb-4iyt-7jy.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/1s6xfgo_43b06.js","async":true}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":"$@6","staleTime":"$7","varyParams":null},{"rsc":["$","$1","h",{"children":[null,["$","$L8",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#110f0d"}]]}],["$","div",null,{"hidden":true,"children":["$","$L9",null,{"children":["$","$4",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Blog · MAIB"}],["$","meta","1",{"name":"description","content":"Textos sobre IA, Claude Code, Codex, OpenAI e o que aprendo nos projetos da MAIB."}],["$","link","2",{"rel":"manifest","href":"/manifest.webmanifest"}],["$","link","3",{"rel":"canonical","href":"https://www.maib.com.br/pt/blog"}],["$","link","4",{"rel":"alternate","hrefLang":"pt-BR","href":"https://www.maib.com.br/pt/blog"}],["$","link","5",{"rel":"alternate","hrefLang":"en","href":"https://www.maib.com.br/en/blog"}],["$","link","6",{"rel":"alternate","hrefLang":"x-default","href":"https://www.maib.com.br/en/blog"}],["$","meta","7",{"property":"og:title","content":"Blog · MAIB"}],["$","meta","8",{"property":"og:description","content":"Textos sobre IA, Claude Code, Codex, OpenAI e o que aprendo nos projetos da MAIB."}],["$","meta","9",{"property":"og:url","content":"https://www.maib.com.br/pt/blog"}],["$","meta","10",{"property":"og:image","content":"https://www.maib.com.br/og/153d727b47c613.png"}],["$","meta","11",{"property":"og:image:width","content":"1200"}],["$","meta","12",{"property":"og:image:height","content":"630"}],["$","meta","13",{"property":"og:image:alt","content":"Blog"}],["$","meta","14",{"property":"og:type","content":"website"}],["$","meta","15",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","16",{"name":"twitter:title","content":"Blog · MAIB"}],"$La","$Lb","$Lc","$Ld","$Le","$Lf","$L10","$L11"]}]}]}],"$L12"]}],"isPartial":"$@13","staleTime":"$7","varyParams":null},{"rsc":"$L14","isPartial":"$@15","staleTime":"$7","varyParams":"$16"}],"isUpgradeableISRFallback":false,"a":"$@17","rootVaryParams":null,"needsRuntimeRequest":"$@18"}
+19:I[4862,["/_next/static/chunks/2h43yq3n5o3ut.js"],"IconMark"]
+1a:I[19032,["/_next/static/chunks/2h43yq3n5o3ut.js"],"default"]
+1b:I[7738,["/_next/static/chunks/2h43yq3n5o3ut.js"],"default"]
+5:null
+a:["$","meta","17",{"name":"twitter:description","content":"Textos sobre IA, Claude Code, Codex, OpenAI e o que aprendo nos projetos da MAIB."}]
+b:["$","meta","18",{"name":"twitter:image","content":"https://www.maib.com.br/og/153d727b47c613.png"}]
+c:["$","meta","19",{"name":"twitter:image:alt","content":"Blog"}]
+d:["$","meta","20",{"name":"twitter:image:width","content":"1200"}]
+e:["$","meta","21",{"name":"twitter:image:height","content":"630"}]
+f:["$","link","22",{"rel":"icon","href":"/icon.svg?icon.232r9fbhzn-7x.svg","sizes":"any","type":"image/svg+xml"}]
+10:["$","link","23",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.19o42l4ace10k.png","sizes":"180x180","type":"image/png"}]
+11:["$","$L19","24",{}]
+12:["$","meta",null,{"name":"next-size-adjust","content":""}]
+14:["$","$1","c",{"children":[null,["$","$L1a",null,{"parallelRouterKey":"children","template":["$","$L1b",null,{}]}]]}]
+18:true
+7:300
+7:C
+17:0
+13:"$undefined"
+15:"$undefined"
+6:"$undefined"
