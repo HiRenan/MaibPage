@@ -1,18 +1,41 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
-    <title>MAIB · Renan Mocelin</title>
+    <title>Renan Mocelin, AI engineer · MAIB</title>
     <link>https://www.maib.com.br/en/blog</link>
-    <description>Renan Mocelin writes about AI engineering, automation, Claude Code, and the projects he builds at MAIB.</description>
+    <description>Renan Mocelin is an AI engineer in Florianópolis, Brazil. Projects, career, talks, and writing on agents, RAG, and Claude Code.</description>
     <language>en</language>
     <atom:link href="https://www.maib.com.br/api/rss/en.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Tue, 21 Jul 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>How Mandatômetro keeps AI from changing vote counts</title>
+      <link>https://www.maib.com.br/en/blog/mandatometro</link>
+      <guid isPermaLink="true">https://www.maib.com.br/en/blog/mandatometro</guid>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
+      <description>How I separated official records, AI drafts and human review so editors could explain a vote even when the model failed.</description>
+      <dc:creator>Renan Mocelin</dc:creator>
+      <category>ai</category>
+      <category>claude</category>
+      <category>python</category>
+      <category>typescript</category>
+    </item>
+    <item>
+      <title>How I scored AI readiness at SENAI</title>
+      <link>https://www.maib.com.br/en/blog/scoring</link>
+      <guid isPermaLink="true">https://www.maib.com.br/en/blog/scoring</guid>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
+      <description>What happens between the questionnaire and the PDF, and why rewriting a recommendation should leave the score alone.</description>
+      <dc:creator>Renan Mocelin</dc:creator>
+      <category>typescript</category>
+      <category>ai</category>
+      <category>bedrock</category>
+    </item>
     <item>
       <title>How an AI coordinates my coding agents</title>
       <link>https://www.maib.com.br/en/blog/ai-as-po</link>
       <guid isPermaLink="true">https://www.maib.com.br/en/blog/ai-as-po</guid>
       <pubDate>Tue, 21 Jul 2026 00:00:00 GMT</pubDate>
-      <description>My workflow with Orca, worktrees, skills, and MCPs, while review and merges stay human.</description>
+      <description>How I coordinate tasks in Orca, what I showed at UFSC and how I now review work with Atena and Argos.</description>
       <dc:creator>Renan Mocelin</dc:creator>
       <category>orca</category>
       <category>claude-code</category>
@@ -24,7 +47,7 @@
       <link>https://www.maib.com.br/en/blog/oklch-contrast</link>
       <guid isPermaLink="true">https://www.maib.com.br/en/blog/oklch-contrast</guid>
       <pubDate>Tue, 30 Jun 2026 00:00:00 GMT</pubDate>
-      <description>The script that converts the site&apos;s color tokens to sRGB luminance and checks them against WCAG contrast thresholds.</description>
+      <description>A reproducible contrast check for my color palette, including the error red that failed the AA threshold.</description>
       <dc:creator>Renan Mocelin</dc:creator>
       <category>design-system</category>
       <category>a11y</category>
@@ -34,7 +57,7 @@
       <link>https://www.maib.com.br/en/blog/report-is-never-proof</link>
       <guid isPermaLink="true">https://www.maib.com.br/en/blog/report-is-never-proof</guid>
       <pubDate>Tue, 30 Jun 2026 00:00:00 GMT</pubDate>
-      <description>The workflow I use to review a diff with three separate checks: code, i18n, and accessibility.</description>
+      <description>Three ways to review a change, from code and accessibility to what survives a failed AI response.</description>
       <dc:creator>Renan Mocelin</dc:creator>
       <category>ai</category>
       <category>claude-code</category>
@@ -44,7 +67,7 @@
       <link>https://www.maib.com.br/en/blog/less-context</link>
       <guid isPermaLink="true">https://www.maib.com.br/en/blog/less-context</guid>
       <pubDate>Thu, 25 Jun 2026 00:00:00 GMT</pubDate>
-      <description>How to give an agent what it needs without burying the important instruction in noise.</description>
+      <description>How I brief a coding agent, when I expand the search and what I keep for the next session.</description>
       <dc:creator>Renan Mocelin</dc:creator>
       <category>ai</category>
       <category>context-engineering</category>
@@ -54,7 +77,7 @@
       <link>https://www.maib.com.br/en/blog/two-terminals</link>
       <guid isPermaLink="true">https://www.maib.com.br/en/blog/two-terminals</guid>
       <pubDate>Thu, 25 Jun 2026 00:00:00 GMT</pubDate>
-      <description>How I separate implementation and review into two Claude Code sessions to reduce mistakes and bias.</description>
+      <description>How two accessibility issues slipped past a high Lighthouse score and changed the way I review code.</description>
       <dc:creator>Renan Mocelin</dc:creator>
       <category>claude-code</category>
       <category>workflow</category>
@@ -64,7 +87,7 @@
       <link>https://www.maib.com.br/en/blog/hello-world</link>
       <guid isPermaLink="true">https://www.maib.com.br/en/blog/hello-world</guid>
       <pubDate>Sun, 21 Jun 2026 00:00:00 GMT</pubDate>
-      <description>What I want to document here and how each post is published from the repository.</description>
+      <description>A short guide to my AI engineering notes and how I keep the Portuguese and English editions in sync.</description>
       <dc:creator>Renan Mocelin</dc:creator>
       <category>meta</category>
       <category>build-in-public</category>
