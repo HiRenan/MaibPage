@@ -8,9 +8,11 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ProjectCard } from '@/components/projects/project-card';
 import { Container } from '@/components/ui/container';
 import { DashedDivider } from '@/components/ui/dashed-divider';
-import { projects, sortProjects } from '@/data/projects';
+import { Section } from '@/components/ui/section';
+import { projects, type Project } from '@/data/projects';
 import { routing } from '@/i18n/routing';
-import { hreflangAlternates, ogImagePath } from '@/lib/seo';
+import { projectAnchor } from '@/lib/project-anchor';
+import { ogImagePath, openGraphBase, pageAlternates } from '@/lib/seo';
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -27,11 +29,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: t('metaTitle'),
     description: t('lead'),
-    alternates: {
-      canonical: `/${locale}/projects`,
-      languages: hreflangAlternates((l) => `/${l}/projects`),
-    },
+    alternates: pageAlternates(locale, (l) => `/${l}/projects`),
     openGraph: {
+      ...openGraphBase(locale),
       type: 'website',
       url: `/${locale}/projects`,
       images: [{ url: ogImagePath(ogTitle), width: 1200, height: 630, alt: ogTitle }],
@@ -46,13 +46,27 @@ export default async function ProjectsPage({ params }: Props) {
   setRequestLocale(locale);
 
   const t = await getTranslations();
-  const newTabLabel = t('a11y.opensInNewTab');
-  const repoLabel = t('projects.links.repo');
-  const demoLabel = t('projects.links.demo');
+  // DADOS (data/projects.ts) -> props string, escolhendo o idioma do locale. Os
+  // `featured` abrem a página em tamanho grande; o resto vem numa seção própria, um
+  // nível abaixo no outline.
+  const featured = projects.filter((project) => project.featured);
+  const others = projects.filter((project) => !project.featured);
 
-  // DADOS (data/projects.ts) -> props string, escolhendo o idioma do locale.
-  // name/year/stack/links são locale-neutral; role/description variam. A LISTA é dona
-  // do DashedDivider entre os cards (mesmo padrão de Timeline/Awards).
+  const card = (project: Project) => ({
+    id: projectAnchor(project.name),
+    name: project.name,
+    year: project.year,
+    role: project.role[locale],
+    description: project.description[locale],
+    stack: project.stack,
+    links: project.links.map(({ kind, href }) => ({
+      kind,
+      href,
+      label: t(`projects.links.${kind}`),
+    })),
+    newTabLabel: t('a11y.opensInNewTab'),
+  });
+
   return (
     <Container size="sm" className="flex flex-col py-20 sm:py-28">
       <header className="flex flex-col gap-4">
@@ -64,28 +78,28 @@ export default async function ProjectsPage({ params }: Props) {
         </p>
       </header>
 
-      <DashedDivider className="my-12" />
+      {featured.map((project) => (
+        <Fragment key={project.name}>
+          <DashedDivider className="my-12" />
+          <ProjectCard {...card(project)} featured />
+        </Fragment>
+      ))}
 
-      <div className="flex flex-col">
-        {sortProjects(projects).map((project, index) => (
-          <Fragment key={project.name}>
-            {index > 0 && <DashedDivider className="my-0" />}
-            <ProjectCard
-              name={project.name}
-              year={project.year}
-              role={project.role[locale]}
-              description={project.description[locale]}
-              stack={project.stack}
-              links={project.links.map((link) => ({
-                kind: link.kind,
-                href: link.href,
-                label: link.kind === 'repo' ? repoLabel : demoLabel,
-              }))}
-              newTabLabel={newTabLabel}
-            />
-          </Fragment>
-        ))}
-      </div>
+      {others.length > 0 && (
+        <>
+          <DashedDivider className="my-12" />
+          <Section id="projects-others" heading={t('projects.others')}>
+            <div className="flex flex-col">
+              {others.map((project, index) => (
+                <Fragment key={project.name}>
+                  {index > 0 && <DashedDivider />}
+                  <ProjectCard {...card(project)} heading="h3" />
+                </Fragment>
+              ))}
+            </div>
+          </Section>
+        </>
+      )}
     </Container>
   );
 }

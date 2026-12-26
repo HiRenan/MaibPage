@@ -1,22 +1,26 @@
 ---
 title: 'Como uma IA coordena meus agentes de código'
-description: 'Meu fluxo com Orca, worktrees, skills e MCPs, com revisão e merge humano.'
+description: 'Como organizo tarefas no Orca, o que mostrei na UFSC e o que mudou na revisão com Atena e Argos.'
 date: '2026-07-21'
+updated: '2026-12-26'
 tags: ['orca', 'claude-code', 'workflow', 'ai']
 ---
 
-Eu continuo construindo software todos os dias, mas já não preciso digitar cada
-linha sozinho. Hoje passo mais tempo definindo tarefas, preparando o contexto e
-revisando o que os agentes fizeram.
+Em julho, levei para a [Liga de Inteligência Artificial da UFSC](https://www.youtube.com/watch?v=noLgzyD7VVA) uma pergunta que todo mundo que programa com agentes acaba fazendo. Se uma sessão já escreve código, o que eu ganho abrindo mais três?
 
-Claude Code e Codex CLI trabalham em cópias isoladas do repositório dentro do
-Orca. Uma terceira sessão acompanha as tarefas no Linear, prepara os briefings e
-responde boa parte das dúvidas. Eu continuo responsável pelas decisões de produto,
-pela revisão e pelo merge.
+Em outubro, voltei ao tema em um workshop de quatro horas que ministrei no SENAI/SC. Trabalhamos com Claude Code e Codex em exercícios de depuração e testes em Python. A parte mais útil para explicar meu fluxo é o momento em que alguém diz “terminei”. O que dá para conferir sem acreditar nessa frase?
 
-Este post explica como montei esse fluxo, quais peças uso e onde ele ainda falha.
-É o sistema que roda na minha workstation hoje, incluindo os problemas que fui
-encontrando no caminho.
+## O que mudou desde a palestra
+
+Hoje uso uma rotina que chamo de Atena no Orca. A partir de uma tarefa no Linear, ela organiza o contexto, separa as decisões de produto das dúvidas técnicas e prepara um plano com critérios de aceitação. Guardo a documentação de apoio no Notion e mantenho as regras específicas de código no repositório.
+
+Cada implementação tem uma cópia de trabalho isolada no Git. Outra sessão, que chamo de Argos, confere a alteração. Quero saber a versão exata que ela testou, os passos que conseguiu reproduzir e qualquer coisa que tenha ficado de fora.
+
+Pense numa correção de formulário no celular. A mensagem de erro pode estar perfeitamente legível na captura de tela e cobrir o campo quando o teclado aparece. Nesse caso, o teste precisa incluir digitar, errar, ler a mensagem e tentar de novo sem fechar o teclado. É esse nível de detalhe que quero no pedido de revisão.
+
+Eu leio as mudanças, questiono as decisões e separo a aprovação para publicar da integração do código. Se uma correção altera a versão que já foi conferida, volto à parte afetada. Escrevi mais sobre [como reviso o trabalho de um agente](/blog/report-is-never-proof).
+
+Os diagramas e o relato a seguir registram a configuração da palestra de julho de 2026. Na época eu aprovava cada integração manualmente. O número de sessões e a divisão entre Claude Code e Codex refletem aquela experiência.
 
 ## Do chat ao agente dentro do repositório
 
@@ -144,48 +148,11 @@ disponíveis e não dependem da memória de uma conversa anterior.
 
 ## O Orca no dia a dia
 
-Todas essas peças ficam reunidas no [Orca](https://github.com/stablyai/orca). Ele é
-um Agent Development Environment, uma IDE pensada para acompanhar vários agentes e
-worktrees em paralelo. O projeto é open source sob licença MIT, mantido pela
-stablyai, e roda em macOS, Windows e Linux. Também existe um modo headless para uso
-em VPS por SSH.
-
-Cada worktree recebe terminal próprio, splits, scrollback persistente, um browser
-Chromium embutido e uma visão de diff com comentários por linha. Na tela principal,
-cada tarefa aparece como um card com o estado atual. Consigo revisar, commitar e
-preparar o merge sem trocar de aplicativo.
-
-Os recursos que mais uso são:
-
-- **Agentes CLI diferentes.** O Orca aceita Claude Code, Codex, Cursor, OpenCode e
-  mais de 30 opções. Cada uma usa a própria assinatura e entra por configuração.
-- **Fan-out.** Um prompt pode ser enviado para até cinco agentes, cada um em sua
-  worktree. Depois é possível comparar os diffs e escolher hunks de cada solução.
-  Uso isso apenas quando quero comparar abordagens para uma decisão difícil.
-- **Design Mode.** No browser embutido, seleciono um elemento da página e envio ao
-  agente o HTML, o CSS computado e um recorte da tela. Isso reduz bastante a
-  descrição manual em tarefas de frontend.
-- **Integração com trackers.** Linear e GitHub podem criar worktrees a partir de
-  issues. No meu fluxo, o orquestrador usa o MCP do Linear, mas o caminho manual
-  também existe.
-- **CLI scriptável.** O próprio Orca expõe comandos para criar worktrees e operar o
-  browser. Meus scripts de supervisão usam essa interface.
+No [Orca](https://github.com/stablyai/orca), consigo acompanhar os terminais e as alterações de cada cópia do projeto. Quando uma tarefa depende de outra, deixo isso explícito antes de abrir as duas. Isolar as pastas não resolve uma divergência sobre o formato de uma API.
 
 ### Acompanhamento pelo celular
 
-O companion mobile do Orca, disponível para iOS e Android, mostra o estado de cada
-agente e envia notificações quando uma tarefa termina ou fica esperando uma
-resposta. Também consigo responder pelo celular.
-
-O aplicativo depende do desktop ligado. Para acessar minha workstation fora de
-casa, uso [Tailscale](https://tailscale.com). O computador e o celular entram na
-mesma rede privada, baseada em WireGuard, sem que eu precise abrir uma porta
-pública.
-
-Na prática, consigo revisar um plano e responder uma pergunta mesmo longe da mesa.
-Há custos: o Orca ocioso usa aproximadamente 400 a 800 MB de RAM, três agentes em
-paralelo podem consumir perto de três vezes mais tokens e o mobile deixa de
-funcionar quando o desktop está desligado.
+Na época da palestra, eu usava o celular para acompanhar o estado das tarefas e tirar dúvidas pontuais. Se uma decisão exigisse ler várias mudanças de código ou testar uma tela, deixava a revisão para quando estivesse de volta à mesa.
 
 ## A IA como P.O.
 
@@ -325,52 +292,23 @@ Também existem tarefas em que não uso agentes:
 
 ## Cinco regras que sigo
 
-Resumi meu uso diário nestes aliases:
-
-```bash
-alias regra1='plan-first, sempre plano antes de código'
-alias regra2='o merge é SEU, revisão humana não é opcional'
-alias regra3='contexto versionado, constituição + memória no repo'
-alias regra4='comece com 1 agente, frota vem depois'
-alias regra5='meça antes de escalar'
-```
-
-Comecei com um único agente e só adicionei paralelismo depois que o fluxo básico
-ficou previsível. Medir tempo, custo e quantidade de retrabalho ajuda a decidir se
-uma nova camada realmente compensa.
+1. Definir o que precisa funcionar antes de pedir código.
+2. Revisar uma mudança que eu consiga entender e reproduzir.
+3. Guardar as decisões duradouras no repositório.
+4. Começar com uma sessão e só dividir tarefas que podem avançar separadas.
+5. Comparar tempo e retrabalho antes de aumentar o número de agentes.
 
 ## Como começar
 
-Para montar algo parecido, eu seguiria esta ordem:
+Escolha um erro pequeno que dê para reproduzir. Mostre os passos a uma sessão e peça um plano. Depois da correção, abra outra sessão e entregue apenas o pedido original e as mudanças. Confira se ela consegue explicar o problema e mostrar por que a correção funciona.
 
-1. Instale um harness, como Claude Code ou Codex CLI, e use em uma tarefa real.
-2. Crie um arquivo no repositório com regras, decisões e ações proibidas.
-3. Exija plano e aprovação antes da implementação.
-4. Adicione um MCP que tenha uso claro e uma skill que você repete com frequência.
-5. Quando um agente já estiver funcionando bem, experimente worktrees e uma IDE como o Orca.
+Se precisar escolher uma coisa para melhorar, eu começaria pelo [contexto que acompanha a tarefa](/blog/less-context). Um bom teste de aceitação serve tanto para a primeira sessão quanto para a última.
 
-Os três primeiros passos já resolvem boa parte do transporte manual entre chat e
-editor. O paralelismo pode entrar depois, quando houver testes e critérios de revisão
-suficientes para acompanhar mais de uma tarefa.
+### Materiais da palestra
 
-Boa parte deste material veio de uma palestra que dei na LIA, a liga acadêmica de
-IA da UFSC, em julho de 2026. Os diagramas são do mesmo deck. Se quiser conversar
-sobre algum detalhe, estou no
-[LinkedIn](https://www.linkedin.com/in/renan-mocelin-br) e no
-[GitHub](https://github.com/HiRenan).
-
-Referências:
-
-- [Orca](https://github.com/stablyai/orca), repositório oficial
-- [Review independente do Orca](https://andrew.ooo/posts/orca-stablyai-parallel-coding-agents-ide-review/)
-- [Tailscale](https://tailscale.com)
+- [Gravação da palestra na LIA/UFSC](https://www.youtube.com/watch?v=noLgzyD7VVA)
+- [Orca](https://github.com/stablyai/orca)
 - [Claude Code](https://code.claude.com/docs)
-- [Model Context Protocol](https://modelcontextprotocol.io)
-- [git worktree](https://git-scm.com/docs/git-worktree)
 - [Codex CLI](https://github.com/openai/codex)
-- [awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents)
-- [skills.sh](https://skills.sh/trending)
-
-Hoje esse fluxo me permite acompanhar várias frentes sem entregar a decisão final
-aos agentes. Eles implementam e ajudam a revisar; eu continuo responsável pelo
-produto e pelo merge.
+- [Model Context Protocol](https://modelcontextprotocol.io)
+- [Git worktree](https://git-scm.com/docs/git-worktree)

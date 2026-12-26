@@ -9,11 +9,12 @@ describe('sitemap', () => {
   const entries = sitemap();
   const urls = entries.map((entry) => entry.url);
 
-  it('inclui as rotas estáticas × locales (/, /about, /experience, /blog)', () => {
+  it('inclui as rotas estáticas × locales (/, /about, /experience, /projects, /blog)', () => {
     for (const locale of routing.locales) {
       expect(urls).toContain(`${SITE_URL}/${locale}`);
       expect(urls).toContain(`${SITE_URL}/${locale}/about`);
       expect(urls).toContain(`${SITE_URL}/${locale}/experience`);
+      expect(urls).toContain(`${SITE_URL}/${locale}/projects`);
       expect(urls).toContain(`${SITE_URL}/${locale}/blog`);
     }
   });
@@ -41,10 +42,21 @@ describe('sitemap', () => {
     });
   });
 
-  it('lastModified do post = data do post', () => {
-    const entry = entries.find((e) => e.url === `${SITE_URL}/pt/blog/hello-world`);
-    const post = getAllPosts('pt').find((p) => p.slug === 'hello-world');
-    expect(entry?.lastModified).toBe(post?.date);
+  it('informa a revisão mais recente ou a publicação original em cada idioma', () => {
+    for (const locale of routing.locales) {
+      for (const post of getAllPosts(locale)) {
+        const entry = entries.find((e) => e.url === `${SITE_URL}/${locale}/blog/${post.slug}`);
+        expect(entry?.lastModified).toBe(post.updated ?? post.date);
+      }
+    }
+  });
+
+  it('home e índice do blog acompanham o post mais recente; as outras rotas ficam sem data', () => {
+    const newest = getAllPosts('pt')[0]?.date;
+    const find = (path: string) => entries.find((e) => e.url === `${SITE_URL}${path}`);
+    expect(find('/pt')?.lastModified).toBe(newest);
+    expect(find('/pt/blog')?.lastModified).toBe(newest);
+    expect(find('/pt/about')?.lastModified).toBeUndefined();
   });
 
   it('rota estática traz hreflang completo + x-default', () => {

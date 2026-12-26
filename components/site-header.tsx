@@ -6,8 +6,17 @@ import { LocaleSwitcher } from '@/components/LocaleSwitcher';
 import { NavLinks } from '@/components/nav-links';
 import { Container } from '@/components/ui/container';
 import { DashedDivider } from '@/components/ui/dashed-divider';
+import { projects } from '@/data/projects';
 import { Link } from '@/i18n/navigation';
 import { getPostCommandItems, type Locale } from '@/lib/posts';
+import { projectAnchor } from '@/lib/project-anchor';
+
+// Apenas o índice de busca chega ao cliente. O texto completo fica na página de projetos.
+const projectIndex = projects.map(({ name, stack }) => ({
+  name,
+  stack,
+  href: `/projects#${projectAnchor(name)}`,
+}));
 
 // Chrome global topo. No mobile a nav quebra pra linha de baixo (order + wrap),
 // sem hambúrguer — público é desktop-quase-sempre e são só 4 itens. Do md pra cima,
@@ -45,7 +54,7 @@ export async function SiteHeader() {
         <div className="order-2 flex items-center gap-3 md:order-3 md:w-max md:justify-self-end">
           <DashedDivider orientation="vertical" className="mx-0 hidden h-5 self-center md:block" />
           <LocaleSwitcher />
-          <CommandMenu posts={posts} />
+          <CommandMenu posts={posts} projects={projectIndex} />
         </div>
       </Container>
     </header>

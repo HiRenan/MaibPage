@@ -1,0 +1,42 @@
+---
+title: 'How I scored AI readiness at SENAI'
+description: 'What happens between the questionnaire and the PDF, and why rewriting a recommendation should leave the score alone.'
+date: '2026-12-26'
+tags: ['typescript', 'ai', 'bedrock']
+---
+
+If a company fills out the same questionnaire twice, with the same answers and the same rules, which parts of the report can change?
+
+During my AI residency at SENAI in Brazil, I built an assessment platform that went into production. That question helped me separate two jobs that initially seemed like one. Companies wanted to know where they stood and what they could usefully do next.
+
+## Before adding up the points
+
+The first problem was in the questionnaire. One answer can make the next question irrelevant. That affects both what appears on screen and the data available for scoring.
+
+Consider a hypothetical example. A company says it has yet to deploy a model. Asking how often it monitors that model puts the respondent in an awkward position. If they answer “never,” it sounds like there’s a model running without oversight. If they leave the field blank, it looks like they missed a question.
+
+I implemented conditional questions in TypeScript. When reviewing a questionnaire like this, I like to map out two complete paths and find the point where they diverge. The question that disappears deserves just as much scrutiny as the one that stays on screen.
+
+## Where the model comes in
+
+The application calculates a score and assigns a readiness profile using explicit rules. The written analysis comes next. When the integration is enabled, Claude uses the assessment context through Amazon Bedrock to draft the commentary that accompanies the results in the PDF.
+
+Here’s a simplified sketch of the decision.
+
+```ts
+const result = classify(answers, rules);
+const analysis = useClaude ? await analyze(answers, result) : undefined;
+return buildReport(result, analysis);
+```
+
+The order is what matters. Changing the wording can make a recommendation more useful, but the score has already been calculated by the time the model gets called.
+
+## The first test I’d run
+
+I’d take a fixed set of answers and run the assessment with the analysis turned off. Then I’d run the same case with two different pieces of generated copy. I’d compare the score and readiness profile across all three reports.
+
+Next I’d read the recommendations separately. If a company is still getting its data ready, advice about monitoring a deployed model would be of little use, even if the score were correct.
+
+That’s the part of building AI products I keep coming back to. A score needs to be reproducible. A recommendation needs to make sense to the person who will act on it. Each deserves its own test.
+
+I faced a similar decision in [Mandatômetro](/blog/mandatometro) when separating the official vote count from the explanation readers see.

@@ -14,7 +14,7 @@ noite, em contexto técnico. Bilíngue (PT-BR nativo, EN profissional):
   credibilidade técnica de verdade.
 - **Recrutadores / hiring managers** — avaliando o Renan como AI Engineer. Querem
   sinal rápido: CV + prova (Airbus Prize no ActInSpace 2026 / Bordeaux, 2º AKCIT 2025,
-  Freedom.AI como empregador atual, residência em IA no SENAI/SC).
+  Freedom.AI de abr a dez de 2026, residência em IA no SENAI/SC, palestras e workshops).
 - **Clientes potenciais de consultoria (MAIB)** — chegam pela autoridade do Renan
   e avaliam contratar a MAIB pra consultoria/automação de IA.
 

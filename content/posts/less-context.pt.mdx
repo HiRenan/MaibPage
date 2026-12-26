@@ -1,72 +1,39 @@
 ---
 title: 'Menos contexto'
-description: 'Como dar ao agente o que ele precisa sem esconder a instrução importante no meio do ruído.'
+description: 'Como preparo uma tarefa para um agente de código, do primeiro recorte até o momento de pedir mais informação.'
 date: '2026-06-25'
+updated: '2026-12-26'
 tags: ['ai', 'context-engineering']
 ---
 
-Quando um agente erra, é fácil tentar resolver com mais contexto. Você adiciona
-outro documento, mais um exemplo, outra instrução. Às vezes ajuda. Muitas vezes só
-deixa a tarefa mais confusa.
+“Arrume os links do blog” parece uma tarefa pequena. Talvez seja só uma URL quebrada. Talvez o link esteja certo em português e mande o leitor de uma página em inglês para a versão errada.
 
-Engenharia de contexto começa pela seleção. O agente precisa receber o material
-que ajuda naquela tarefa, não tudo que pode ter alguma relação com ela.
+Quando envio esse pedido a um agente, posso gastar a primeira rodada explicando o site inteiro. Prefiro começar dando a ele um jeito de reconhecer o erro.
 
 ## Quando o excesso atrapalha
 
-Um modelo não avalia o contexto com o mesmo julgamento que uma pessoa. Se você
-manda o repositório inteiro, regras antigas, exemplos e documentação entram na
-mesma janela. A instrução importante passa a disputar atenção com todo o resto.
+Imagine que o agente receba um guia antigo de publicação, a estrutura atual das rotas e uma conversa sobre como o blog poderia funcionar no futuro. Os três textos podem fazer sentido. Só um deles descreve o comportamento que o leitor encontra agora.
 
-Alguns problemas aparecem com frequência:
-
-- **Diluição:** cada novo item ocupa espaço e reduz o destaque do que realmente
-  importa.
-- **Contradição:** uma documentação antiga pode dizer uma coisa enquanto a regra
-  atual diz outra. O modelo precisa adivinhar qual delas vale.
-- **Lost in the middle:** em contextos longos, o conteúdo que fica no meio tende a
-  ser recuperado com menos consistência.
-
-Antes de adicionar algo, vale conferir se aquilo ajuda o agente a decidir ou se só
-dá mais material para ele separar.
+Antes de mandar mais um documento, tento responder a uma pergunta. O que o agente vai decidir de forma diferente depois de ler isso?
 
 ## Corte o que a tarefa não precisa
 
-Na prática, um escopo curto costuma funcionar melhor. Mande o arquivo relevante em
-vez do repositório inteiro, a função envolvida em vez de todo o módulo e a regra que
-vale agora em vez de um manual completo.
+Para o exemplo dos links, este seria meu primeiro pedido.
 
-Isso não significa esconder informação importante. Significa deixar de fora o que
-não ajuda na próxima decisão. Se outra peça for necessária, ela pode entrar depois.
+> Abra o artigo em inglês sobre revisão de agentes e siga o link para “The second terminal”. Confira se o destino continua em inglês. Repita em português. Se encontrar uma troca de idioma, localize onde o endereço é montado. Preserve os links externos e mostre como reproduzir o problema antes e depois da correção.
+
+É um exemplo de tarefa, não o relato de um defeito no site. O agente já sabe por onde começar, o que preservar e como demonstrar o resultado. Ainda pode descobrir que a origem do problema está fora do arquivo que eu imaginava.
 
 ## Use subagentes para buscas grandes
 
-Algumas tarefas exigem uma varredura ampla, como localizar um padrão em dezenas de
-arquivos ou entender uma convenção espalhada pelo projeto. Colocar todo esse
-material no contexto principal custa caro e ajuda pouco, porque quase tudo será
-descartado depois da busca.
+Se o mesmo padrão aparecer em dezenas de páginas, separo a busca da correção. Peço a outra sessão uma lista curta com os caminhos dos arquivos, um exemplo de cada padrão e as exceções que mudam a solução.
 
-Nesses casos, eu delego a varredura a um subagente e peço uma resposta curta:
-arquivos relevantes, linhas e uma conclusão. O agente principal recebe o resultado
-sem carregar todo o caminho usado para chegar nele.
-
-Assim, a busca usa uma janela separada e o contexto principal fica reservado para
-a decisão e a implementação.
+Um link escrito no corpo de um artigo e outro gerado por um componente podem parecer iguais na tela. Receber um exemplo de cada origem ajuda mais do que ler cinquenta ocorrências idênticas.
 
 ## O que vale guardar
 
-Regras que continuam válidas pertencem ao arquivo de contexto ou à memória do
-projeto. Elas entram uma vez e ficam disponíveis para as próximas tarefas.
-
-Detalhes de uma tarefa específica podem sair quando ela termina. Se todo detalhe
-vira memória permanente, o ruído volta nas conversas seguintes e o arquivo de
-contexto deixa de ser útil.
+A regra de manter o idioma em links internos vale para o projeto inteiro. Já o endereço da página em que encontrei um erro pertence à tarefa ou ao teste de regressão. Essa separação deixa as próximas instruções mais curtas.
 
 ## Contexto tem limite
 
-Cada item ocupa parte da janela e compete por atenção. Por isso também vale resumir
-conversas longas. Guarde as decisões, o estado atual e os próximos passos. O
-raciocínio que já cumpriu seu papel pode sair.
-
-Antes de mandar mais material, eu tento resumir a tarefa e retirar o que já não
-serve. Na maioria das vezes, essa limpeza ajuda mais do que outro documento.
+No meu [fluxo com o Orca](/blog/ai-as-po), encerro uma etapa com o que foi decidido, como conferir e o que continua incerto. Se o próximo agente consegue repetir o teste, a passagem de contexto funcionou.

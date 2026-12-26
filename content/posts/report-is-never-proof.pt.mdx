@@ -1,75 +1,45 @@
 ---
 title: 'Como eu confiro o trabalho de um agente'
-description: 'O fluxo que uso para revisar um diff com três verificações separadas: código, i18n e acessibilidade.'
+description: 'Três revisões para conferir o que mudou no código, o que o leitor vê e o que acontece quando uma resposta de IA falha.'
 date: '2026-06-30'
+updated: '2026-12-26'
 tags: ['ai', 'claude-code']
 ---
 
-Quando um agente termina uma tarefa, ele entrega um resumo do que fez e dos testes
-que rodou. Eu uso esse relatório para me orientar, mas não como confirmação. A
-confirmação vem do diff e de verificações executadas de novo.
+Imagine que um agente diga que corrigiu o tratamento de uma resposta inválida da IA. Os testes passaram. Abro a tela de revisão e o texto errado realmente sumiu. O problema é que a matéria inteira sumiu junto.
 
-Esse cuidado importa porque o erro de um agente raramente vem marcado como erro. O
-código pode parecer certo, passar nos casos mais óbvios e ainda deixar um detalhe
-importante para trás.
+Esse cenário hipotético explica por que gosto de começar uma revisão com o que precisa continuar funcionando. No [Mandatômetro](/blog/mandatometro), a equipe precisa conseguir terminar um rascunho mesmo quando o modelo não entrega um texto aproveitável.
 
 ## O erro que parece correto
 
-Alguns problemas são pequenos o bastante para escapar de uma leitura rápida: um
-teste cobre o caminho principal e ignora a borda, uma cor literal entra no lugar de
-um token ou uma string de interface existe apenas em português.
+Para esse caso, quero responder a três perguntas.
 
-O agente pode ter rodado a suíte correta e ainda não ter criado o teste que expõe o
-problema. Por isso eu preciso olhar tanto para o resultado quanto para o que ficou
-fora dele.
+1. O texto inválido ficou fora do rascunho?
+2. O item continua identificável e disponível para edição manual?
+3. Os outros itens da edição continuam intactos?
+
+Um teste que procura apenas a ausência do texto incorreto passa até quando a lista fica vazia. A segunda pergunta é a que expõe esse erro.
 
 ## Conferir sem herdar o raciocínio
 
-Eu começo pelo diff, leio cada linha e rodo os gates em uma sessão limpa:
-`pnpm typecheck`, `pnpm lint`, `pnpm test` e `pnpm build`. Quando um relatório cita
-um número ou uma auditoria, eu tento reproduzir o resultado.
+Levo o pedido original e as alterações para uma [segunda sessão](/blog/two-terminals). Confiro quais arquivos mudaram, escolho um caso que pode quebrar e tento reproduzi-lo. Depois comparo o resultado com o relato de quem implementou.
 
-Esse já era o papel do [segundo terminal](/blog/two-terminals). Depois transformei
-a mesma ideia em três verificadores, cada um responsável por uma classe de erro.
-Todos começam pelo diff e nenhum altera o código que está revisando.
+Para este site, repito a checagem de tipos, a análise de código, os testes e a geração das páginas. Cada etapa responde a uma pergunta diferente. Nenhuma delas me diz sozinha se o leitor encontrou o artigo que queria.
 
 ## O papel de cada verificador
 
-Os três ficam em `.claude/agents/` e são read-only:
+Neste repositório, registrei três papéis de revisão em arquivos na pasta `.claude/agents/`. Eles podem ler e conferir a alteração. A correção volta para quem implementou.
 
-- **code-reviewer** roda typecheck, lint, testes e build no Turbopack. Também lê o
-  diff inteiro, confere o escopo e procura violações das convenções de Next 16 e do
-  design system.
-- **i18n-consistency-checker** compara as chaves de `messages/pt.json` e
-  `messages/en.json`, verifica se os posts existem nos dois idiomas e procura links
-  internos que não respeitam o locale.
-- **a11y-checker** revisa `alt`, label-in-name e contraste WCAG 2.1 AA. Em vez de
-  olhar só para a nota do Lighthouse, abre cada auditoria relevante.
+- **Código.** O teste falha se eu reintroduzir o erro? Algum arquivo mudou sem relação com o pedido?
+- **Idiomas.** O leitor consegue abrir o mesmo artigo em português e inglês? O destino de um link acompanha o idioma?
+- **Acessibilidade.** Dá para chegar ao controle pelo teclado, identificar o foco e entender o que ele faz?
 
 ## Por que separar
 
-Uma revisão genérica precisa dividir atenção entre correção, escopo, i18n,
-acessibilidade e estilo. Quando cada verificador recebe uma responsabilidade
-menor, os critérios ficam mais claros e o relatório fica mais fácil de conferir.
-
-O code-reviewer não precisa calcular contraste. O a11y-checker não precisa decidir
-se um arquivo pertence ao ticket. Eles podem até encontrar o mesmo problema, mas
-chegam nele por caminhos diferentes.
-
-Como as instruções ficam em arquivos, eu não preciso lembrar de cada item toda vez
-que abro uma revisão.
+O mesmo botão pode passar na checagem de tipos, ter tradução correta e ficar fora da ordem de navegação pelo teclado. Dividir a revisão por pergunta me obriga a procurar evidências diferentes.
 
 ## O custo do fluxo
 
-Três agentes lendo o mesmo diff gastam mais tokens e mais tempo do que um commit
-direto. Eu aceito esse custo nas mudanças em que um erro pequeno pode passar pelos
-checks comuns.
+Rodar três revisões para uma correção ortográfica seria um mau uso de tempo. Se a mudança afeta a navegação do site inteiro, o custo de testar mais páginas faz sentido.
 
-Em uma revisão recente, dois defeitos passaram pelo build e pelo Lighthouse. Um
-comentário em bloco de código tinha contraste de 3.74:1, abaixo dos 4.5:1 exigidos
-pelo AA. Outro problema quebrava label-in-name porque o texto visível não fazia
-parte do nome acessível.
-
-A nota agregada continuava verde. Os problemas apareceram quando o a11y-checker
-abriu os resultados individuais. É para esse tipo de detalhe que mantenho as três
-revisões antes de considerar a mudança pronta.
+No fim, quero uma resposta curta que eu consiga conferir. Qual versão foi testada, o que foi reproduzido e o que ainda ficou de fora? É disso que preciso para decidir se libero a mudança.

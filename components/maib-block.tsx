@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 
+import { Section } from '@/components/ui/section';
 import { CONTACT_EMAIL, LINKEDIN_URL } from '@/lib/social';
 
 const linkClass =
@@ -15,20 +16,13 @@ export async function MaibBlock() {
   const tA11y = await getTranslations('a11y');
 
   return (
-    <section aria-labelledby="maib-heading" className="flex flex-col gap-6">
-      <h2
-        id="maib-heading"
-        className="text-muted-foreground font-mono text-sm font-medium tracking-[0.12em]"
-      >
-        <span aria-hidden>▸ </span>
-        {t('heading')}
-      </h2>
+    <Section id="maib-heading" heading={t('heading')}>
       <dl className="flex flex-col">
-        <div className="flex flex-col gap-1 py-4 sm:flex-row sm:gap-6">
+        <div className="flex flex-col gap-1 py-4 sm:flex-row sm:gap-8">
           <dt className="text-foreground shrink-0 font-medium sm:w-36">{t('offerTerm')}</dt>
           <dd className="text-muted-foreground text-pretty">{t('offer')}</dd>
         </div>
-        <div className="border-border flex flex-col gap-1 border-t border-dashed py-4 sm:flex-row sm:items-baseline sm:gap-6">
+        <div className="border-border flex flex-col gap-1 border-t border-dashed py-4 sm:flex-row sm:items-baseline sm:gap-8">
           <dt className="text-foreground shrink-0 font-medium sm:w-36">{t('contactTerm')}</dt>
           {/* Mobile empilha (email + linkedin não cabem numa linha em mono largo e o
               "·" ficaria pendurado); do sm pra cima, uma linha com o separador. */}
@@ -51,6 +45,6 @@ export async function MaibBlock() {
           </dd>
         </div>
       </dl>
-    </section>
+    </Section>
   );
 }

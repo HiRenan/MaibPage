@@ -1,0 +1,42 @@
+---
+title: 'Como calculei a nota de maturidade em IA no SENAI'
+description: 'O que acontece entre responder ao questionário e receber o PDF, e por que uma nova análise pode mudar o texto sem alterar a classificação.'
+date: '2026-12-26'
+tags: ['typescript', 'ai', 'bedrock']
+---
+
+Se uma empresa preencher o mesmo questionário duas vezes, com as mesmas respostas e as mesmas regras, que parte do relatório pode mudar?
+
+Durante minha residência em IA no SENAI/SC, desenvolvi uma plataforma de diagnóstico que entrou em produção. Essa pergunta me ajudou a separar duas tarefas que pareciam uma só. A empresa precisava entender em que estágio estava e o que valia a pena fazer em seguida.
+
+## Antes de somar os pontos
+
+O primeiro problema apareceu no questionário. A resposta a uma pergunta pode tornar a próxima irrelevante. Isso muda tanto o que aparece na tela quanto os dados disponíveis para o cálculo.
+
+Pense num exemplo fictício. Uma empresa informa que ainda não colocou um modelo em produção. Perguntar com que frequência ela monitora esse modelo cria uma escolha ruim. Se a pessoa marcar “nunca”, parece que existe um modelo sem acompanhamento. Se deixar em branco, pode parecer que esqueceu a pergunta.
+
+No projeto, implementei perguntas condicionais em TypeScript. Para revisar um questionário desse tipo, gosto de desenhar dois caminhos completos e conferir em que ponto eles se separam. A pergunta que fica de fora merece tanta atenção quanto a que aparece.
+
+## Até onde vai a responsabilidade do modelo
+
+As regras da aplicação calculam a pontuação e determinam o perfil. A análise em linguagem natural vem depois. Quando a integração está habilitada, o Claude, via Amazon Bedrock, usa o contexto da avaliação para redigir a análise que acompanha o resultado no PDF.
+
+Uma forma simplificada de representar essa decisão é esta.
+
+```ts
+const resultado = classificar(respostas, regras);
+const analise = usarClaude ? await analisar(respostas, resultado) : undefined;
+return montarRelatorio(resultado, analise);
+```
+
+É uma ilustração da ordem das operações. Uma mudança na redação pode deixar uma recomendação mais útil, mas a nota já está calculada quando a chamada começa.
+
+## O teste que eu faria primeiro
+
+Para testar essa arquitetura, usaria um conjunto fixo de respostas e executaria a classificação com a análise desligada. Em seguida, repetiria o cenário com dois textos de análise diferentes. Nos três relatórios, eu compararia a pontuação e o perfil.
+
+Depois leria os textos separadamente. Se a empresa ainda está preparando seus dados, recomendar que ela monitore um modelo em produção seria um conselho pouco útil, mesmo com a nota correta.
+
+Esse é o ponto que mais me interessa em produtos com IA. A nota precisa ser reproduzível. A recomendação precisa fazer sentido para quem vai agir com base nela. Cada uma merece seu próprio teste.
+
+No [Mandatômetro](/blog/mandatometro), encontrei uma decisão parecida ao separar o placar de uma votação da explicação para o leitor.

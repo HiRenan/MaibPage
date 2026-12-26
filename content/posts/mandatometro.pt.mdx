@@ -1,0 +1,47 @@
+---
+title: 'Por que o Claude não escreve o placar no Mandatômetro'
+description: 'Como separei fatos, texto gerado e revisão humana para explicar votações do Congresso, mesmo quando o modelo falha.'
+date: '2026-12-26'
+tags: ['ai', 'claude', 'python', 'typescript']
+---
+
+“A Câmara aprovou um pedido de urgência” e “a Câmara aprovou o projeto” são manchetes parecidas. Para quem quer entender o que mudou na sua vida, a diferença entre as duas frases é enorme.
+
+Foi esse tipo de problema que encontrei no [Mandatômetro](https://mandatometro.com.br/), um projeto de educação política que construímos para o Hack Brasil 2026. Fiquei responsável pelo fluxo de redação com IA e pela interface de revisão. Meu trabalho começava com um registro oficial e terminava na tela de quem ia conferir o texto.
+
+## Duas manchetes e uma fonte
+
+Abra a [segunda edição do jornal](https://mandatometro.com.br/edicoes/2) e compare os itens 6 e 9. Os dois tratam de educação. Um relata uma votação na Câmara. O outro já trata de uma lei. Cada um traz o link para a fonte e a data da coleta.
+
+Se eu pedisse ao modelo apenas que simplificasse o assunto, uma frase como “a regra mudou” poderia soar ótima nos dois textos. A primeira pergunta de revisão é mais específica. **Que ato a fonte permite afirmar que aconteceu?**
+
+## Quem escreve o placar
+
+Na etapa de redação de votações, o programa reúne os fatos, filtra o material e envia ao Claude uma tarefa delimitada. Ele pode propor um título e uma lista de parágrafos explicando o assunto. Datas, placares e links ficam a cargo do programa.
+
+Essa divisão aparece no [código do redator](https://github.com/HiRenan/mandatometro/blob/b073123fad4765921b9f36a4ebb47a9a8e545b95/apps/backend/src/mandatometro/ia/redacao.py). O programa recebe a resposta estruturada, verifica se ela terminou corretamente e valida os campos com Pydantic. Depois, procura problemas que o formato por si só deixaria passar.
+
+Considere este exemplo fictício. O objeto tem o formato esperado.
+
+```json
+{
+  "titulo": "Câmara vota proposta sobre escolas",
+  "explicacao": ["A proposta recebeu 312 votos."]
+}
+```
+
+O validador recusa o texto porque há algarismos na explicação. Resolver esse caso no código é simples. Já a diferença entre votar um pedido de urgência e aprovar a proposta exige conferir o sentido da frase. É aí que a fonte volta a ser indispensável.
+
+## Uma falha não precisa derrubar a edição
+
+Se o provedor falha, interrompe a resposta ou devolve algo inválido, o item continua no rascunho. O programa mantém a identificação da proposta e marca a redação como pendente. A equipe pode escrever a explicação à mão e continuar trabalhando nos outros itens.
+
+Esse detalhe mudou o que eu precisava testar. Uma resposta inválida tem dois critérios de aceitação. O texto gerado precisa ficar de fora e o item precisa continuar disponível para a pessoa que vai revisá-lo.
+
+Os [testes de redação](https://github.com/HiRenan/mandatometro/blob/b073123fad4765921b9f36a4ebb47a9a8e545b95/apps/backend/tests/test_edicao_redacao.py) cobrem respostas inválidas, recusas e falhas do provedor. Na [interface de revisão em TypeScript](https://github.com/HiRenan/mandatometro/blob/b073123fad4765921b9f36a4ebb47a9a8e545b95/apps/web/src/lib/painel/use-revisao.ts), o trabalho volta para a equipe antes da publicação.
+
+## Como eu leio o resultado
+
+Na edição de 21 a 27 de novembro há 13 itens. Para avaliar um deles, eu começaria abrindo a fonte, sublinhando o verbo da manchete e procurando o trecho que sustenta aquele verbo. Essa é uma verificação que qualquer leitor pode repetir.
+
+É também a pergunta que levo para outros produtos com IA. Se eu desconfiar de uma frase, quantos passos preciso dar para chegar à evidência e corrigir o texto?

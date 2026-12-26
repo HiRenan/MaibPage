@@ -162,10 +162,30 @@ coluna (`Container size="sm"`), então a borda esquerda não pula de uma rota pr
 outra. No post, o texto corre na medida e o que é caixa (código, figura, citação)
 ocupa a coluna inteira; o sumário (`xl`) fica fora dela, à direita.
 
+**Seção** (`components/ui/section.tsx`). Todo h2 de página é o rótulo mono `▸`, quieto e
+em muted. Quem faz a hierarquia é o conteúdo de dentro: nome de projeto em destaque em
+`text-3xl`/`text-4xl` bold, título de lista em `text-lg`/`text-xl` semibold, corpo em
+`text-base`. O `▸` marca só seção (e o ano no blog); subgrupo, como as categorias de
+Tecnologias, vai sem ele.
+
+**Coluna de datas.** Tudo que é cronológico (trajetória, Timeline, prêmios, palestras,
+posts) usa a mesma grade: data em mono numa coluna de 9rem, `gap` de 2rem, conteúdo à
+direita. No mobile a data sobe pra cima do título. O formato é um só, de `lib/dates.ts`:
+`26 dez 2026`, `abr 2026`, `2026` (em inglês, `Dec 26, 2026`). Ano nunca se repete:
+`abr → dez 2026` quando o período cabe num ano, `2025` quando começa e termina nele.
+
+**Projeto** (`components/projects/project-card.tsx`). Aqui quem puxa é o nome, então ele
+fica à esquerda e o ano à direita, na mesma linha de base, e o texto corre na coluna
+inteira. Na home, o primeiro `featured` dos dados abre como manchete e os outros viram
+chamadas em duas colunas que levam à âncora na `/projects`. Sem card e sem moldura.
+
 **Header.** Do `md` pra cima, grid `1fr auto 1fr`: monograma e wordmark à esquerda,
 nav no eixo da página (o mesmo da coluna), idioma e ⌘+K à direita. Os controles
 não encolhem (`w-max`): se faltar espaço, a nav sai uns px do eixo antes de qualquer
 rótulo quebrar. No mobile a nav desce pra segunda linha, sem hambúrguer.
+
+**Footer.** Quem é (nome, ofício, cidade) e as páginas do site em cima; copyright, sociais
+e RSS embaixo. Serve a quem chegou direto num post e não passou pela home.
 
 ## 6. Do's and Don'ts
 

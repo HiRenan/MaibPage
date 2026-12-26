@@ -1,20 +1,20 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
+import type { ComponentProps } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { SiteFooter } from '@/components/site-footer';
+import messages from '@/messages/pt.json';
 
-const messages: Record<string, string> = {
-  rights: 'Todos os direitos reservados.',
-  'social.github': 'Perfil do Renan no GitHub',
-  'social.linkedin': 'Perfil do Renan no LinkedIn',
-  'social.email': 'Enviar email para o Renan',
-  'social.rss': 'Assinar o feed RSS',
-  'social.analytics': 'Ver estatísticas públicas do site (abre em nova aba)',
-};
+// Mock lê o pt.json real pelo caminho completo da chave: chave errada quebra aqui.
+vi.mock('next-intl/server', async () => {
+  const { default: pt } = await import('@/messages/pt.json');
+  const read = (key: string) =>
+    key.split('.').reduce<unknown>((node, part) => (node as Record<string, unknown>)[part], pt);
+  return { getLocale: async () => 'pt', getTranslations: async () => read };
+});
 
-vi.mock('next-intl/server', () => ({
-  getLocale: async () => 'pt',
-  getTranslations: async () => (key: string) => messages[key] ?? key,
+vi.mock('@/i18n/navigation', () => ({
+  Link: ({ href, ...props }: ComponentProps<'a'>) => <a href={`/pt${href}`} {...props} />,
 }));
 
 afterEach(() => {
@@ -50,6 +50,17 @@ describe('SiteFooter', () => {
     render(await SiteFooter());
 
     expect(screen.queryByRole('link', { name: /estatísticas públicas/i })).toBeNull();
-    expect(screen.getAllByRole('link')).toHaveLength(4);
+    expect(screen.getAllByRole('link')).toHaveLength(8);
+  });
+
+  it('diz quem é e leva às páginas do site numa nav com nome próprio', async () => {
+    render(await SiteFooter());
+
+    expect(screen.getByText(messages.footer.tagline)).toBeInTheDocument();
+    const nav = screen.getByRole('navigation', { name: messages.a11y.footerNav });
+    const hrefs = within(nav)
+      .getAllByRole('link')
+      .map((link) => link.getAttribute('href'));
+    expect(hrefs).toEqual(['/pt/about', '/pt/experience', '/pt/projects', '/pt/blog']);
   });
 });

@@ -1,6 +1,6 @@
 'use client';
 
-import { useFormatter, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { Fragment, useState, type ReactNode } from 'react';
 
 import { PostCard } from '@/components/blog/post-card';
@@ -12,6 +12,7 @@ export type BlogListPost = {
   title: string;
   description: string;
   date: string; // 'YYYY-MM-DD'
+  dateLabel: string; // formatada no servidor (lib/dates), sem o ano: ele vive no grupo
   tags: string[];
   readingTime: number;
 };
@@ -23,11 +24,10 @@ type BlogListProps = {
 
 // A única ilha client da página: segura a tag selecionada, filtra, agrupa por ano
 // desc e renderiza os PostCards. A page é RSC; só este pedaço precisa de estado.
-// Datas formatadas via useFormatter (provider já no layout), em UTC pra não deslocar.
+// Datas já chegam formatadas do servidor.
 export function BlogList({ posts, tags }: BlogListProps) {
   const t = useTranslations('blog');
   const tPost = useTranslations('post');
-  const format = useFormatter();
   const [selected, setSelected] = useState<string | null>(null);
 
   // Single-select derivado de getAllTags -> toda chip pertence a >=1 post, então o
@@ -68,12 +68,12 @@ export function BlogList({ posts, tags }: BlogListProps) {
             <section aria-labelledby={`blog-year-${year}`}>
               <h2
                 id={`blog-year-${year}`}
-                className="text-muted-foreground font-mono text-xs font-medium tracking-[0.14em]"
+                className="text-muted-foreground font-mono text-sm font-medium tracking-[0.12em]"
               >
                 <span aria-hidden>▸ </span>
                 {year}
               </h2>
-              <ul className="mt-4">
+              <ul className="mt-2">
                 {yearPosts.map((post) => (
                   <li key={post.slug}>
                     <PostCard
@@ -81,11 +81,7 @@ export function BlogList({ posts, tags }: BlogListProps) {
                       title={post.title}
                       description={post.description}
                       dateTime={post.date}
-                      dateLabel={format.dateTime(new Date(post.date), {
-                        day: 'numeric',
-                        month: 'long',
-                        timeZone: 'UTC', // data nua YYYY-MM-DD; UTC evita deslocar -1 dia.
-                      })}
+                      dateLabel={post.dateLabel}
                       readingTimeLabel={tPost('readingTime', { minutes: post.readingTime })}
                       tags={post.tags}
                     />

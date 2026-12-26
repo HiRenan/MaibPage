@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "MAIB · Renan Mocelin",
-    "description": "Renan Mocelin writes about AI engineering, automation, Claude Code, and the projects he builds at MAIB."
+    "title": "Renan Mocelin, AI engineer · MAIB",
+    "description": "Renan Mocelin is an AI engineer in Florianópolis, Brazil. Projects, career, talks, and writing on agents, RAG, and Claude Code."
   },
   "nav": {
     "home": "Home",
@@ -16,7 +16,7 @@
   "command": {
     "open": "Open command palette",
     "title": "Command palette",
-    "placeholder": "Search commands…",
+    "placeholder": "Search pages, projects and posts…",
     "empty": "Nothing found.",
     "noPosts": "No posts yet",
     "group": {
@@ -26,6 +26,7 @@
     }
   },
   "post": {
+    "revised": "Updated {date}",
     "readingTime": "{minutes} min read",
     "previous": "Previous",
     "next": "Next",
@@ -40,8 +41,8 @@
     "closeFigure": "close"
   },
   "blog": {
-    "description": "Notes on AI, Claude Code, Codex, OpenAI, and what I learn from building MAIB projects.",
-    "metaTitle": "Blog · MAIB",
+    "description": "Field notes on the decisions, tests and mistakes behind the AI products I build.",
+    "metaTitle": "Blog · Renan Mocelin · MAIB",
     "filterLabel": "Filter by tag",
     "allTag": "All",
     "clearFilter": "Clear filter"
@@ -51,7 +52,8 @@
     "mainNav": "Main navigation",
     "opensInNewTab": "opens in a new tab",
     "headingAnchor": "Direct link to this section",
-    "codeBlock": "Code block"
+    "codeBlock": "Code block",
+    "footerNav": "Footer navigation"
   },
   "footer": {
     "rights": "All rights reserved.",
@@ -61,7 +63,8 @@
       "email": "Email Renan",
       "rss": "Subscribe to the RSS feed",
       "analytics": "View public site analytics (opens in a new tab)"
-    }
+    },
+    "tagline": "Renan Mocelin, AI engineer in Florianópolis, Brazil"
   },
   "social": {
     "github": "github",
@@ -71,65 +74,83 @@
   "home": {
     "hero": {
       "name": "Renan Mocelin",
-      "role": "AI engineer · MAIB",
-      "pov": "I build LLM systems that hold up outside the demo.",
+      "role": "AI engineer in Florianópolis, Brazil",
+      "pov": "I build AI agents for customer support and document search with Python and TypeScript.",
       "proof": [
-        { "year": "2026", "label": "Airbus Prize at the ActInSpace world final (Bordeaux)" },
-        { "year": "2026", "label": "AI residency at SENAI/SC" },
-        { "year": "2025", "label": "2nd place at AKCIT" }
+        {
+          "year": "2026",
+          "label": "Airbus Prize with team IGNITE at the ActInSpace world final in Bordeaux"
+        },
+        {
+          "year": "2026",
+          "label": "AI readiness assessment in production at SENAI/SC"
+        },
+        {
+          "year": "2025",
+          "label": "Second place at AKCIT with CortAI"
+        }
       ],
-      "commandHint": "to find pages and posts"
+      "commandHint": "to find pages, projects and posts"
     },
     "about": {
-      "p3": "Here I write about what I learn at work and in my day-to-day with programming and AI.",
+      "p3": "I started in finance, moved into technical support, and now build AI systems. Here I write about what I learn along the way.",
       "tags": ["Claude Code", "RAG", "automation", "LLMs in production", "AI consulting"],
       "readMore": "More about me"
     },
     "featured": {
       "heading": "Recent posts",
       "viewAll": "View all posts"
+    },
+    "projects": {
+      "heading": "Featured projects",
+      "viewAll": "View all projects"
+    },
+    "career": {
+      "heading": "Career",
+      "viewAll": "View full experience"
     }
   },
   "maib": {
     "heading": "Work with MAIB",
-    "offerTerm": "What it does",
-    "offer": "AI consulting and automation: RAG, agents, and LLMs in production.",
+    "offerTerm": "Services",
+    "offer": "I help companies automate customer support, connect business systems and find answers in their own documents.",
     "contactTerm": "Contact"
   },
   "about": {
-    "metaTitle": "About · MAIB",
+    "metaTitle": "About · Renan Mocelin · MAIB",
     "title": "About",
-    "lead": "I'm an AI engineer. I work with language models, RAG, and automation, from prototype to production.",
+    "lead": "I’m Renan Mocelin, an AI engineer in Florianópolis, Brazil. I build agents and document retrieval systems with Python and TypeScript.",
     "bio": {
-      "p1": "My work is turning LLM prototypes into systems people can use day to day. That includes deterministic LLM programming, RAG, integrations, and automation.",
-      "p2": "I currently work as an AI engineer at Freedom.AI. I also run MAIB, where I work on AI consulting and automation projects, and completed an AI residency at SENAI/SC.",
-      "p3": "I write here about Claude Code, LLM programming, and the problems that show up when a project leaves the demo."
+      "p1": "When I worked in support, I had to figure out what had already happened before answering a customer. Now I start with the same question when I build an AI agent. What information does it need, and when should it bring in a person?",
+      "p2": "At Freedom.AI, I worked on conversational agents and document retrieval. During my residency at SENAI, I built a platform that helps businesses assess their readiness for AI. I also run MAIB, where I work on consulting and automation projects.",
+      "p3": "I like to share the decisions behind the code. I gave a talk at UFSC on coordinating coding agents and taught a hands-on workshop at SENAI on debugging and testing with Claude Code and Codex."
     },
     "values": {
-      "heading": "Values",
+      "heading": "How I work",
       "items": [
         {
-          "term": "Precise",
-          "description": "I prefer to test and measure before calling something done. If the result can't be reproduced, there is still work to do."
+          "term": "Testing",
+          "description": "Before I start coding, I decide how to reproduce the problem and check the fix."
         },
         {
-          "term": "Technical",
-          "description": "I show what I built, why I chose that approach, and what went wrong. I don't hide the technical part behind marketing."
+          "term": "Traceability",
+          "description": "When AI drafts a story, I want to be able to trace a sentence back to its source."
         },
         {
-          "term": "Experimental",
-          "description": "I test new tools and ideas, but I don't use something just because it's popular. First I check whether it solves the problem."
+          "term": "Review",
+          "description": "I use agents to write and review code. I read the changes and test what someone will actually see on screen."
         }
       ]
     },
     "journey": {
       "heading": "Journey",
-      "body": "In 2026, I won the Airbus Prize with the IGNITE team at the ActInSpace world final in Bordeaux, representing Brazil. In 2025, I placed second at AKCIT. I also completed an AI residency at SENAI/SC and now work at Freedom.AI while running MAIB."
+      "body": "I started in finance at Softplan in 2018. In 2022, I joined Paradigma as an intern and became a Level 2 support analyst, tracing errors in queries and integrations. In 2025, I began an AI residency at SENAI/SC. In April 2026, I joined Freedom.AI, where I stayed until December.",
+      "awards": "In 2026, I won the Brazilian round of ActInSpace with team IGNITE, and we received the Airbus Prize at the world final in Bordeaux. In 2025, I placed second at AKCIT with CortAI."
     }
   },
   "experience": {
-    "metaTitle": "Experience · MAIB",
-    "lead": "A short history of my work, studies, and the tools I use most.",
+    "metaTitle": "Experience · Renan Mocelin · MAIB",
+    "lead": "I went from software support to AI engineering. Here’s where I worked, what I studied and what I’ve taught along the way.",
     "present": "present",
     "projectsWith": "projects with",
     "sections": {
@@ -144,16 +165,19 @@
       "tools": "Tools",
       "ai-ml": "AI / ML",
       "infra": "Infra"
-    }
+    },
+    "awardPost": "View on LinkedIn"
   },
   "projects": {
     "title": "Projects",
-    "metaTitle": "Projects · MAIB",
-    "lead": "A selection of products, hackathon projects, and technical experiments I've built over the past few years.",
+    "metaTitle": "Projects · Renan Mocelin · MAIB",
+    "lead": "From drafting a news story to investigating an incident, these projects show the decisions I made and what our teams built.",
     "links": {
       "repo": "Code",
-      "demo": "Live"
-    }
+      "demo": "View live",
+      "article": "How I built it"
+    },
+    "others": "Other projects"
   },
   "notFound": {
     "code": "404",
@@ -166,5 +190,9 @@
     "description": "This page couldn't load. Try again.",
     "retry": "Try again",
     "back": "Back home"
+  },
+  "talks": {
+    "heading": "Talks and workshops",
+    "watch": "Watch the recording"
   }
 }

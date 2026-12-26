@@ -31,6 +31,30 @@ describe('Awards', () => {
     ).toBeInTheDocument();
   });
 
+  it('com link, aponta pra publicação em nova aba; sem link, não renderiza nada', () => {
+    render(
+      <Awards
+        entries={[
+          {
+            ...entries[0]!,
+            link: {
+              href: 'https://example.com/post',
+              label: 'Ver no LinkedIn',
+              srHint: 'ActInSpace, abre em nova aba',
+            },
+          },
+          entries[1]!,
+        ]}
+      />,
+    );
+    const link = screen.getByRole('link', {
+      name: 'Ver no LinkedIn (ActInSpace, abre em nova aba)',
+    });
+    expect(link).toHaveAttribute('href', 'https://example.com/post');
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(screen.getAllByRole('link')).toHaveLength(1);
+  });
+
   it('separa os itens com DashedDivider (n - 1 separadores)', () => {
     render(<Awards entries={entries} />);
     expect(screen.getAllByRole('separator')).toHaveLength(entries.length - 1);
