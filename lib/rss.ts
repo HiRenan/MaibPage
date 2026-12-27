@@ -1,3 +1,4 @@
+import { formatDate } from '@/lib/dates';
 import type { Locale, Post } from '@/lib/posts';
 import { HREFLANG, SITE_URL } from '@/lib/seo';
 
@@ -25,12 +26,42 @@ function toRfc822(date: string): string {
 // reaplica pra ser auto-contido (testável sem depender de quem chama).
 const FEED_LIMIT = 20;
 
-export function buildRssXml(input: {
+type FeedInput = {
   locale: Locale;
   posts: Post[];
   channelTitle: string;
   channelDescription: string;
-}): string {
+  subscribeLabel: string;
+  blogLabel: string;
+};
+
+// Quem abre o feed no navegador vê esta lista em vez da árvore XML crua. É XHTML com
+// namespace próprio, fora do <channel>: o leitor de RSS ignora, e o public/rss.css
+// esconde o <channel>. CSS e não XSLT, que o Chrome 159 já não tem.
+function browserView(input: FeedInput, selfUrl: string, blogUrl: string): string[] {
+  const { locale, posts, channelTitle, channelDescription, subscribeLabel, blogLabel } = input;
+  return [
+    `  <main xmlns="http://www.w3.org/1999/xhtml" xml:lang="${HREFLANG[locale]}" lang="${HREFLANG[locale]}">`,
+    '    <meta name="viewport" content="width=device-width, initial-scale=1" />',
+    `    <h1>${escapeXml(channelTitle)}</h1>`,
+    `    <p>${escapeXml(channelDescription)}</p>`,
+    `    <h2>${escapeXml(subscribeLabel)}</h2>`,
+    `    <p><code>${selfUrl}</code></p>`,
+    `    <h2><a href="${blogUrl}">${escapeXml(blogLabel)}</a></h2>`,
+    '    <ul>',
+    ...posts.flatMap((post) => [
+      '      <li>',
+      `        <a href="${blogUrl}/${post.slug}">${escapeXml(post.title)}</a>`,
+      `        <time datetime="${post.date}">${formatDate(post.date, locale)}</time>`,
+      `        <p>${escapeXml(post.description)}</p>`,
+      '      </li>',
+    ]),
+    '    </ul>',
+    '  </main>',
+  ];
+}
+
+export function buildRssXml(input: FeedInput): string {
   const { locale, posts, channelTitle, channelDescription } = input;
   const items = posts.slice(0, FEED_LIMIT);
   const blogUrl = `${SITE_URL}/${locale}/blog`;
@@ -38,6 +69,7 @@ export function buildRssXml(input: {
 
   const lines: string[] = [
     '<?xml version="1.0" encoding="UTF-8"?>',
+    '<?xml-stylesheet type="text/css" href="/rss.css"?>',
     '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">',
     '  <channel>',
     `    <title>${escapeXml(channelTitle)}</title>`,
@@ -70,6 +102,11 @@ export function buildRssXml(input: {
     lines.push('    </item>');
   }
 
-  lines.push('  </channel>', '</rss>', '');
+  lines.push(
+    '  </channel>',
+    ...browserView({ ...input, posts: items }, selfUrl, blogUrl),
+    '</rss>',
+    '',
+  );
   return lines.join('\n');
 }

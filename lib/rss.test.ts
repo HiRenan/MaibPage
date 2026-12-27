@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+
 import { describe, expect, it } from 'vitest';
 
 import type { Locale, Post } from '@/lib/posts';
@@ -25,6 +27,8 @@ function build(posts: Post[], locale: Locale = 'pt'): string {
     posts,
     channelTitle: 'MAIB — Renan Mocelin',
     channelDescription: 'Feed do blog',
+    subscribeLabel: 'Assinar o feed RSS',
+    blogLabel: 'Blog',
   });
 }
 
@@ -94,5 +98,50 @@ describe('buildRssXml', () => {
     );
     const xml = build(posts);
     expect((xml.match(/<item>/g) ?? []).length).toBe(20);
+  });
+
+  it('declara a folha de estilo antes do <rss>, senão o navegador mostra o XML cru', () => {
+    const [, stylesheet, root] = build([makePost()]).split('\n');
+    expect(stylesheet).toBe('<?xml-stylesheet type="text/css" href="/rss.css"?>');
+    expect(root).toMatch(/^<rss /);
+  });
+
+  it('é XML bem-formado, com a lista legível fora do <channel> e links clicáveis', () => {
+    const xml = build([
+      makePost({ slug: 'a', title: 'A & <b>', date: '2026-12-26' }),
+      makePost({ slug: 'b' }),
+    ]);
+    const doc = new DOMParser().parseFromString(xml, 'application/xml');
+    expect(doc.querySelector('parsererror')).toBeNull();
+    expect(Array.from(doc.documentElement.children, (el) => el.localName)).toEqual([
+      'channel',
+      'main',
+    ]);
+
+    const main = doc.documentElement.lastElementChild!;
+    expect(main.namespaceURI).toBe('http://www.w3.org/1999/xhtml');
+    const links = Array.from(main.querySelectorAll('li a'));
+    expect(links.map((a) => a.getAttribute('href'))).toEqual([
+      `${SITE_URL}/pt/blog/a`,
+      `${SITE_URL}/pt/blog/b`,
+    ]);
+    expect(links[0]?.textContent).toBe('A & <b>');
+    expect(main.querySelector('time')?.textContent).toBe('26 dez 2026');
+    expect(main.querySelector('code')?.textContent).toBe(`${SITE_URL}/api/rss/pt.xml`);
+  });
+});
+
+// O feed não carrega o CSS do Next, então o public/rss.css repete alguns tokens.
+describe('public/rss.css', () => {
+  it('usa os mesmos valores de token do globals.css', () => {
+    const tokens = (file: string) =>
+      Array.from(
+        readFileSync(file, 'utf8').matchAll(/^\s*(--[\w-]+): (oklch\([^)]+\));/gm),
+        (m) => [m[1], m[2]],
+      );
+    const site = Object.fromEntries(tokens('app/globals.css'));
+    const feed = tokens('public/rss.css');
+    expect(feed.length).toBeGreaterThan(0);
+    for (const [name, value] of feed) expect(value, name).toBe(site[name!]);
   });
 });
