@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/css" href="/rss.css"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
     <title>Renan Mocelin, engenheiro de IA · MAIB</title>
@@ -93,4 +94,54 @@
       <category>build-in-public</category>
     </item>
   </channel>
+  <main xmlns="http://www.w3.org/1999/xhtml" xml:lang="pt-BR" lang="pt-BR">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <h1>Renan Mocelin, engenheiro de IA · MAIB</h1>
+    <p>Renan Mocelin é engenheiro de IA em Florianópolis. Projetos, trajetória, palestras e textos sobre agentes, RAG e Claude Code.</p>
+    <h2>Assinar o feed RSS</h2>
+    <p><code>https://www.maib.com.br/api/rss/pt.xml</code></p>
+    <h2><a href="https://www.maib.com.br/pt/blog">Blog</a></h2>
+    <ul>
+      <li>
+        <a href="https://www.maib.com.br/pt/blog/mandatometro">Por que o Claude não escreve o placar no Mandatômetro</a>
+        <time datetime="2026-12-26">26 dez 2026</time>
+        <p>Como separei fatos, texto gerado e revisão humana para explicar votações do Congresso, mesmo quando o modelo falha.</p>
+      </li>
+      <li>
+        <a href="https://www.maib.com.br/pt/blog/scoring">Como calculei a nota de maturidade em IA no SENAI</a>
+        <time datetime="2026-12-26">26 dez 2026</time>
+        <p>O que acontece entre responder ao questionário e receber o PDF, e por que uma nova análise pode mudar o texto sem alterar a classificação.</p>
+      </li>
+      <li>
+        <a href="https://www.maib.com.br/pt/blog/ai-as-po">Como uma IA coordena meus agentes de código</a>
+        <time datetime="2026-07-21">21 jul 2026</time>
+        <p>Como organizo tarefas no Orca, o que mostrei na UFSC e o que mudou na revisão com Atena e Argos.</p>
+      </li>
+      <li>
+        <a href="https://www.maib.com.br/pt/blog/oklch-contrast">Como eu confiro contraste em OKLCH</a>
+        <time datetime="2026-06-30">30 jun 2026</time>
+        <p>Como reproduzir a conta de contraste da minha paleta, inclusive o vermelho de erro que ficou abaixo do limite AA.</p>
+      </li>
+      <li>
+        <a href="https://www.maib.com.br/pt/blog/report-is-never-proof">Como eu confiro o trabalho de um agente</a>
+        <time datetime="2026-06-30">30 jun 2026</time>
+        <p>Três revisões para conferir o que mudou no código, o que o leitor vê e o que acontece quando uma resposta de IA falha.</p>
+      </li>
+      <li>
+        <a href="https://www.maib.com.br/pt/blog/less-context">Menos contexto</a>
+        <time datetime="2026-06-25">25 jun 2026</time>
+        <p>Como preparo uma tarefa para um agente de código, do primeiro recorte até o momento de pedir mais informação.</p>
+      </li>
+      <li>
+        <a href="https://www.maib.com.br/pt/blog/two-terminals">O segundo terminal</a>
+        <time datetime="2026-06-25">25 jun 2026</time>
+        <p>Como dois problemas de acessibilidade passaram por uma auditoria com nota alta e mudaram meu jeito de revisar código.</p>
+      </li>
+      <li>
+        <a href="https://www.maib.com.br/pt/blog/hello-world">Primeiro commit</a>
+        <time datetime="2026-06-21">21 jun 2026</time>
+        <p>O que aprendi escrevendo sobre engenharia de IA em dois idiomas e como o site confere cada publicação.</p>
+      </li>
+    </ul>
+  </main>
 </rss>

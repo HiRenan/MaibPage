@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/css" href="/rss.css"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
     <title>Renan Mocelin, AI engineer · MAIB</title>
@@ -93,4 +94,54 @@
       <category>build-in-public</category>
     </item>
   </channel>
+  <main xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <h1>Renan Mocelin, AI engineer · MAIB</h1>
+    <p>Renan Mocelin is an AI engineer in Florianópolis, Brazil. Projects, career, talks, and writing on agents, RAG, and Claude Code.</p>
+    <h2>Subscribe to the RSS feed</h2>
+    <p><code>https://www.maib.com.br/api/rss/en.xml</code></p>
+    <h2><a href="https://www.maib.com.br/en/blog">Blog</a></h2>
+    <ul>
+      <li>
+        <a href="https://www.maib.com.br/en/blog/mandatometro">How Mandatômetro keeps AI from changing vote counts</a>
+        <time datetime="2026-12-26">Dec 26, 2026</time>
+        <p>How I separated official records, AI drafts and human review so editors could explain a vote even when the model failed.</p>
+      </li>
+      <li>
+        <a href="https://www.maib.com.br/en/blog/scoring">How I scored AI readiness at SENAI</a>
+        <time datetime="2026-12-26">Dec 26, 2026</time>
+        <p>What happens between the questionnaire and the PDF, and why rewriting a recommendation should leave the score alone.</p>
+      </li>
+      <li>
+        <a href="https://www.maib.com.br/en/blog/ai-as-po">How an AI coordinates my coding agents</a>
+        <time datetime="2026-07-21">Jul 21, 2026</time>
+        <p>How I coordinate tasks in Orca, what I showed at UFSC and how I now review work with Atena and Argos.</p>
+      </li>
+      <li>
+        <a href="https://www.maib.com.br/en/blog/oklch-contrast">How I check contrast in OKLCH</a>
+        <time datetime="2026-06-30">Jun 30, 2026</time>
+        <p>A reproducible contrast check for my color palette, including the error red that failed the AA threshold.</p>
+      </li>
+      <li>
+        <a href="https://www.maib.com.br/en/blog/report-is-never-proof">How I check an agent&apos;s work</a>
+        <time datetime="2026-06-30">Jun 30, 2026</time>
+        <p>Three ways to review a change, from code and accessibility to what survives a failed AI response.</p>
+      </li>
+      <li>
+        <a href="https://www.maib.com.br/en/blog/less-context">Less context</a>
+        <time datetime="2026-06-25">Jun 25, 2026</time>
+        <p>How I brief a coding agent, when I expand the search and what I keep for the next session.</p>
+      </li>
+      <li>
+        <a href="https://www.maib.com.br/en/blog/two-terminals">The second terminal</a>
+        <time datetime="2026-06-25">Jun 25, 2026</time>
+        <p>How two accessibility issues slipped past a high Lighthouse score and changed the way I review code.</p>
+      </li>
+      <li>
+        <a href="https://www.maib.com.br/en/blog/hello-world">First commit</a>
+        <time datetime="2026-06-21">Jun 21, 2026</time>
+        <p>A short guide to my AI engineering notes and how I keep the Portuguese and English editions in sync.</p>
+      </li>
+    </ul>
+  </main>
 </rss>
