@@ -1,39 +1,28 @@
 ---
 title: 'Como eu confiro contraste em OKLCH'
-description: 'O script que converte os tokens do site para luminância sRGB e confere os limites de contraste do WCAG.'
+description: 'Como reproduzir a conta de contraste da minha paleta, inclusive o vermelho de erro que ficou abaixo do limite AA.'
 date: '2026-06-30'
+updated: '2026-12-26'
 tags: ['design-system', 'a11y']
 ---
 
-A paleta do site foi montada em OKLCH. Esse espaço facilita o ajuste de luminosidade
-entre os tokens, mas não é o espaço usado pelo WCAG para calcular contraste.
+Eu estava satisfeito com o vermelho que usava para mensagens de erro. Quando medi o contraste do texto sobre esse fundo, o resultado foi **4,06 para 1**. A cor parecia boa no meu monitor e falhava no critério que eu tinha escolhido.
 
-Quando mudo uma cor, rodo um script que converte os valores para luminância sRGB e
-calcula a razão entre cada par importante. Assim eu consigo escolher a aparência em
-OKLCH e conferir a acessibilidade com a fórmula do WCAG.
+Deixei a conta no [repositório do site](https://github.com/HiRenan/MaibPage/blob/develop/scripts/check-contrast.mjs). Os dois blocos abaixo também rodam juntos no console do navegador.
 
 ## Do OKLCH ao contraste do WCAG
 
-No OKLCH, o componente L representa luminosidade perceptual. Isso ajuda a manter uma
-paleta escura consistente, porque mover o L produz uma mudança visual mais previsível.
+No OKLCH, ajusto a luminosidade percebida com o componente L. Para calcular contraste, preciso da luminância relativa das duas cores em sRGB linear. Substituir uma coisa pela outra daria uma resposta errada.
 
-O critério 1.4.3 do WCAG usa outra medida: a luminância relativa em sRGB linear. Para
-texto AA, a razão precisa chegar a 4.5:1. O valor de L ajuda no design, mas não pode
-ser usado diretamente para provar que um par passa nesse limite.
-
-O script faz quatro passos:
-
-- OKLCH para OKLab: transforma croma e ângulo nos eixos a e b.
-- OKLab para sRGB linear: aplica as constantes de Ottosson, passa pelos componentes
-  LMS e chega a r, g, b.
-- sRGB linear para luminância: a soma ponderada do WCAG, `0.2126 r + 0.7152 g + 0.0722 b`.
-- Luminância para razão: `(hi + 0.05) / (lo + 0.05)`, com o maior dos dois em cima.
+O [critério de contraste mínimo das WCAG 2.2](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) pede pelo menos 4,5 para 1 para texto comum e 3 para 1 para texto grande no nível AA. A comparação usa o valor completo. Arredondar 4,499 para 4,50 antes de comparar aprovaria um par que falhou.
 
 ## Conversão para sRGB linear
 
-A parte central do script é esta função:
+Primeiro converto o ângulo de graus para radianos e transformo o croma e o ângulo nos eixos do OKLab. A matriz de conversão de Björn Ottosson entrega os três canais lineares.
 
 ```js
+const DEG = Math.PI / 180;
+
 function oklchToLinear(L, C, H) {
   const a = C * Math.cos(H * DEG);
   const b = C * Math.sin(H * DEG);
@@ -54,67 +43,42 @@ function oklchToLinear(L, C, H) {
 }
 ```
 
-Os coeficientes foram publicados por Björn Ottosson, autor do OKLab, e fazem parte
-da definição do espaço.
-
 ## O detalhe da curva de gama
 
-Os valores `r, g, b` devolvidos pela função já estão em sRGB linear. Esse detalhe
-muda a forma de calcular a luminância.
+Quem parte de uma cor hexadecimal precisa linearizar os canais. A função acima já fez o caminho até os valores lineares. Aplicar a correção de gama mais uma vez mudaria a conta.
 
-Muitas implementações começam decodificando a gama de cada canal com
-`((c + 0.055) / 1.055) ^ 2.4`. Isso é necessário quando a entrada está em sRGB
-codificado, como um `#rrggbb`. Aqui a conversão de Ottosson já entregou valores
-lineares. Repetir o decode aplicaria a correção duas vezes e produziria uma razão
-errada.
+O script limita cada canal ao intervalo de zero a um. Essa aproximação serve para os pares opacos que estou testando aqui. Para texto com transparência, preciso considerar a cor que resulta da mistura com o fundo antes de medir.
 
-Por isso, o script usa `r, g, b` direto na fórmula e aplica apenas um clamp em
-`[0, 1]` para limitar valores fora do gamut:
-
-{/* prettier-ignore */}
 ```js
+const clamp01 = (x) => Math.min(1, Math.max(0, x));
+
 function luminance([L, C, H]) {
   const { r, g, b } = oklchToLinear(L, C, H);
-  return (
-    0.2126 * clamp01(r) +
-    0.7152 * clamp01(g) +
-    0.0722 * clamp01(b)
-  );
+  return 0.2126 * clamp01(r) + 0.7152 * clamp01(g) + 0.0722 * clamp01(b);
 }
-```
 
-O comentário no topo do arquivo explica esse ponto para evitar que alguém adicione
-o decode em uma manutenção futura.
+function contrast(a, b) {
+  const x = luminance(a);
+  const y = luminance(b);
+  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+}
+
+const ratio = contrast([0.92, 0.012, 85], [0.17, 0.006, 70]);
+console.log(ratio.toFixed(2), ratio >= 4.5);
+```
 
 ## Conferindo os tokens do site
 
-Os tokens ficam em arrays `[L, C, H]` que espelham o `:root` de `globals.css`. O
-`foreground` usa `[0.92, 0.012, 85]` e o `background`, `[0.17, 0.006, 70]`. Depois da
-conversão, esse par chega a `15.10:1`, acima do limite de 4.5:1 para texto.
+O exemplo imprime `15.10 true`. O arredondamento é só para leitura. O segundo valor compara a razão original com o limite.
 
-Antes de testar a paleta, o script roda um self-check com valores de referência.
-Entre eles estão `foreground / background` em aproximadamente 15.1 e
-`border / background` em aproximadamente 1.51. Se uma mudança quebrar a conversão,
-o script para antes de avaliar os tokens.
-
-Os limites configurados são 4.5:1 para texto e 3.0:1 para elementos não textuais,
-como o anel de foco e a borda de um input ativo. O token `border` é marcado como
-decorativo e fica isento pela SC 1.4.11. Hoje o resultado mostra 13 pares obrigatórios
-aprovados e 1 par isento.
+Rodei `node scripts/check-contrast.mjs` para a paleta de referência. Os 13 pares obrigatórios passaram. Uma borda decorativa ficou em 1,51 para 1. Essa exceção depende do uso. Se ela fosse a única pista para identificar um controle, eu teria de verificar o [contraste não textual](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) de pelo menos 3 para 1.
 
 ## O vermelho que falhou
 
-O script encontrou um problema no token `destructive`, usado para erros. Com L em
-0.585, o contraste contra `destructive-foreground` era `4.06:1`. A cor parecia boa
-na tela, mas ficava abaixo do mínimo para texto AA.
-
-Baixei o L para 0.52 e rodei a checagem de novo. A razão subiu para `5.35:1`. Esse
-foi um ajuste pequeno que eu provavelmente não faria apenas olhando para os dois
-vermelhos.
+Mantive o croma e o ângulo e reduzi o L de `0.585` para `0.52`. O contraste do texto sobre o vermelho passou de 4,06 para **5,35 para 1**. Dessa vez consegui justificar qual dos dois vermelhos ficaria no site.
 
 ## Quando eu rodo a checagem
 
-O script não roda em todo CI porque os tokens mudam pouco e normalmente entram em
-um PR de design. Quando mexo na paleta, executo
-`node scripts/check-contrast.mjs` e confiro o resultado junto com o diff. É uma
-checagem pequena, mas evita decidir acessibilidade apenas no olho.
+Quando mexo em uma cor, comparo os valores em `globals.css` com os do script. Esse detalhe importa porque o script usa uma cópia da paleta. Se eu mudar só o CSS, posso receber um resultado perfeito para as cores de ontem.
+
+Por fim, abro a página e percorro os controles com o teclado. A conta mede o par de cores. Ainda cabe a mim conferir se o foco aparece na hora certa e sobre o fundo que testei.

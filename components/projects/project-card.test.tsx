@@ -33,6 +33,12 @@ describe('ProjectCard', () => {
     expect(screen.getByText('Imageria de satélite.')).toBeInTheDocument();
   });
 
+  it('heading define o nível no outline e id vira âncora', () => {
+    const { container } = render(<ProjectCard {...baseProps} id="ignite" heading="h3" />);
+    expect(screen.getByRole('heading', { level: 3, name: 'IGNITE' })).toBeInTheDocument();
+    expect(container.querySelector('article')).toHaveAttribute('id', 'ignite');
+  });
+
   it('renderiza cada item da stack como chip mono (MonoTag)', () => {
     render(<ProjectCard {...baseProps} />);
     expect(screen.getByText('React')).toHaveClass('font-mono');
@@ -51,9 +57,10 @@ describe('ProjectCard', () => {
     );
   });
 
-  it('cada link externo anuncia a nova aba pro leitor de tela (sr-only)', () => {
+  it('cada link diz de qual projeto é e avisa da nova aba (sr-only)', () => {
     render(<ProjectCard {...baseProps} />);
-    expect(screen.getAllByText('abre em nova aba')).toHaveLength(2);
+    expect(screen.getByRole('link', { name: 'Code (IGNITE, abre em nova aba)' })).toBeVisible();
+    expect(screen.getByRole('link', { name: 'Live (IGNITE, abre em nova aba)' })).toBeVisible();
   });
 
   it('não renderiza links quando a lista é vazia', () => {

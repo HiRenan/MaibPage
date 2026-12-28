@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { hasLocale } from 'next-intl';
-import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { ComponentType } from 'react';
 
 import { JsonLd } from '@/components/json-ld';
@@ -13,8 +13,9 @@ import { DashedDivider } from '@/components/ui/dashed-divider';
 import { MonoTag } from '@/components/ui/mono-tag';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
+import { formatDate } from '@/lib/dates';
 import { adjacentInIndex, getAllPosts, getPostBySlug, getPostHeadings } from '@/lib/posts';
-import { blogPostingJsonLd, hreflangAlternates, ogImagePath, SITE_URL } from '@/lib/seo';
+import { blogPostingJsonLd, ogImagePath, openGraphBase, pageAlternates, SITE_URL } from '@/lib/seo';
 
 type Props = {
   params: Promise<{ locale: string; slug: string }>;
@@ -43,14 +44,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: post.title,
     description: post.description,
-    alternates: {
-      canonical: `/${locale}/blog/${slug}`,
-      languages: hreflangAlternates((l) => `/${l}/blog/${slug}`, existing),
-    },
+    alternates: pageAlternates(locale, (l) => `/${l}/blog/${slug}`, existing),
     openGraph: {
+      ...openGraphBase(locale),
       type: 'article',
       url: `/${locale}/blog/${slug}`,
       publishedTime: post.date,
+      modifiedTime: post.updated,
+      authors: ['Renan Mocelin'],
+      tags: post.tags,
       images: [{ url: ogImagePath(post.title), width: 1200, height: 630, alt: post.title }],
     },
     twitter: { card: 'summary_large_image' },
@@ -70,13 +72,6 @@ export default async function PostPage({ params }: Props) {
   const headings = getPostHeadings(slug, locale);
 
   const t = await getTranslations();
-  const format = await getFormatter();
-  const formattedDate = format.dateTime(new Date(post.date), {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC', // data nua YYYY-MM-DD; UTC evita deslocar -1 dia em fuso negativo.
-  });
 
   const otherLocale = routing.locales.find((l) => l !== locale) ?? routing.defaultLocale;
   const hasOther = getPostBySlug(slug, otherLocale) != null;
@@ -90,20 +85,24 @@ export default async function PostPage({ params }: Props) {
   const shareUrl = `${SITE_URL}/${locale}/blog/${slug}`;
 
   return (
-    <Container size="sm" className="relative py-16 sm:py-24">
+    <Container size="sm" className="relative py-20 sm:py-28">
       <JsonLd data={blogPostingJsonLd(post, locale)} />
       <article>
         <header>
           <h1 className="enter-rise text-foreground text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
             {post.title}
           </h1>
-          <p className="enter-rise enter-rise-2 text-muted-foreground mt-5 text-lg text-pretty">
+          <p className="enter-rise enter-rise-2 text-muted-foreground mt-4 text-lg text-pretty">
             {post.description}
           </p>
 
-          <div className="text-muted-foreground mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-sm">
-            <time dateTime={post.date}>{formattedDate}</time>
-            <span aria-hidden>·</span>
+          <div className="text-muted-foreground mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-sm">
+            <time dateTime={post.date}>{formatDate(post.date, locale)}</time>
+            {post.updated && (
+              <time dateTime={post.updated}>
+                {t('post.revised', { date: formatDate(post.updated, locale) })}
+              </time>
+            )}
             <span>{t('post.readingTime', { minutes: post.readingTime })}</span>
             {post.tags.length > 0 && (
               <CascadeList className="flex flex-wrap items-center gap-2">

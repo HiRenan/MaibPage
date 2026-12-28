@@ -44,6 +44,7 @@ function renderMenu() {
   render(
     <NextIntlClientProvider locale="pt" messages={messages}>
       <CommandMenu
+        projects={[{ name: 'Mandatômetro', href: '/projects#mandatometro', stack: ['Pydantic'] }]}
         posts={[
           {
             slug: 'analytics',
@@ -119,13 +120,27 @@ describe('CommandMenu', () => {
     await waitFor(() => expect(trigger).toHaveFocus());
   });
 
+  it.each(['mandatometro', 'Pydantic'])(
+    'encontra o projeto por %s e abre a seção correta',
+    async (term) => {
+      fireEvent.click(renderMenu());
+      const input = screen.getByRole('combobox');
+      fireEvent.change(input, { target: { value: term } });
+      await waitFor(() =>
+        expect(screen.getByRole('option', { name: /Mandatômetro/ })).toBeVisible(),
+      );
+      fireEvent.keyDown(input, { key: 'Enter', keyCode: 13 });
+      expect(router.push).toHaveBeenCalledWith('/projects#mandatometro');
+    },
+  );
+
   it('mantém os divisores decorativos fora da árvore acessível do listbox', () => {
     fireEvent.click(renderMenu());
     const listbox = screen.getByRole('listbox');
     const separators = within(listbox).getAllByRole('separator', { hidden: true });
-    expect(separators).toHaveLength(2);
+    expect(separators).toHaveLength(3);
     for (const separator of separators) expect(separator).toHaveAttribute('aria-hidden', 'true');
     expect(within(listbox).queryByRole('separator')).not.toBeInTheDocument();
-    expect(within(listbox).getAllByRole('option')).toHaveLength(7);
+    expect(within(listbox).getAllByRole('option')).toHaveLength(8);
   });
 });

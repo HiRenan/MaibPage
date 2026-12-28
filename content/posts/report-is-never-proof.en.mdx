@@ -1,75 +1,45 @@
 ---
 title: "How I check an agent's work"
-description: 'The workflow I use to review a diff with three separate checks: code, i18n, and accessibility.'
+description: 'Three ways to review a change, from code and accessibility to what survives a failed AI response.'
 date: '2026-06-30'
+updated: '2026-12-26'
 tags: ['ai', 'claude-code']
 ---
 
-When an agent finishes a task, it provides a summary of what it changed and which
-tests it ran. I use that report to get oriented, but not as confirmation.
-Confirmation comes from the diff and from running the checks again.
+Suppose an agent tells me it fixed invalid AI responses. The tests pass. I open the review screen and the bad copy is gone. Unfortunately, the whole story is gone with it.
 
-This matters because an agent's mistake rarely arrives labeled as a mistake. The
-code can look right, pass the obvious cases, and still leave an important detail
-behind.
+This hypothetical bug is why I like to begin a review with what needs to keep working. In [Mandatômetro](/blog/mandatometro), editors need to finish a draft even when the model produces nothing usable.
 
 ## The error that looks correct
 
-Some problems are small enough to survive a quick review: a test covers the main
-path but misses an edge case, a literal color appears where a token belongs, or a
-UI string exists only in Portuguese.
+For this case I want answers to three questions.
 
-The agent may have run the right suite without writing the test that exposes the
-problem. I need to look at both the reported result and what the implementation
-never exercised.
+1. Did the invalid text stay out of the draft?
+2. Can an editor still identify the item and write the copy by hand?
+3. Are the other stories in the issue intact?
+
+A test that only checks for the absence of bad text will happily pass on an empty list. The second question catches that mistake.
 
 ## Check without inheriting the reasoning
 
-I start from the diff, read every line, and run the gates in a clean session:
-`pnpm typecheck`, `pnpm lint`, `pnpm test`, and `pnpm build`. When a report mentions
-a score or an audit, I try to reproduce it.
+I take the original brief and the diff to a [second session](/blog/two-terminals). I check which files changed, pick a case that could break and try to reproduce it. Then I compare what I saw with the author’s report.
 
-This was already the job of the [second terminal](/blog/two-terminals). I later
-turned the same idea into three verifiers, each responsible for one class of
-mistake. They all start from the diff, and none of them edits the code under review.
+On this site, I repeat the type check, linting, tests and production build. Each step answers a different question. None of them alone tells me whether a reader found the article they wanted.
 
 ## What each verifier does
 
-The three verifiers live in `.claude/agents/` and are read-only:
+I wrote three review roles for this repository in `.claude/agents/`. They can inspect the change and check the result. Fixes go back to the implementer.
 
-- **code-reviewer** runs typecheck, lint, tests, and the Turbopack build. It also
-  reads the full diff, checks scope, and looks for violations of the Next 16 and
-  design-system conventions.
-- **i18n-consistency-checker** compares the keys in `messages/pt.json` and
-  `messages/en.json`, checks that posts exist in both languages, and looks for
-  internal links that ignore the locale.
-- **a11y-checker** reviews `alt`, label-in-name, and WCAG 2.1 AA contrast. Instead
-  of looking only at the Lighthouse score, it opens each relevant audit.
+- **Code.** Does the test fail if I put the bug back? Did anything unrelated change?
+- **Languages.** Can a reader open the same article in Portuguese and English? Do links preserve the selected language?
+- **Accessibility.** Can I reach the control with a keyboard, see where focus is and understand what the control does?
 
 ## Why separate them
 
-A general review has to split its attention across correctness, scope, i18n,
-accessibility, and style. Giving each verifier a smaller responsibility makes the
-criteria clearer and the report easier to check.
-
-The code-reviewer doesn't need to calculate contrast. The a11y-checker doesn't
-need to decide whether a file belongs to the ticket. They may still find the same
-problem, but they reach it through different checks.
-
-Because the instructions live in files, I don't have to remember every item each
-time I open a review.
+The same button can pass type checking, have the right translation and still be missing from the keyboard tab order. Splitting the review by question makes me look for different kinds of evidence.
 
 ## The cost of the workflow
 
-Three agents reading the same diff use more tokens and take more time than a direct
-commit. I accept that cost on changes where a small mistake can survive the common
-checks.
+Running three reviews for a typo would waste time. If a change affects navigation across the site, testing more pages makes sense.
 
-In a recent review, two defects passed both the build and Lighthouse. A comment in
-a code block had a 3.74:1 contrast ratio, below the 4.5:1 required by AA. Another
-issue broke label-in-name because the visible text was not part of the accessible
-name.
-
-The aggregate score stayed green. The problems appeared when the a11y-checker
-opened the individual results. That is the kind of detail these three reviews are
-meant to catch before I call a change done.
+By the end, I want a short account I can verify. Which revision was tested, what could the reviewer reproduce and what remains unchecked? That’s what I need to decide whether to ship.

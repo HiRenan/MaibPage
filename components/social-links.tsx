@@ -25,7 +25,7 @@ export async function SocialLinks() {
             <a
               href={href}
               {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
-              className="hover:text-primary duration-base ease-out-expo underline-offset-4 transition-colors hover:underline"
+              className="text-foreground hover:text-primary focus-visible:text-primary decoration-border duration-base ease-out-expo hover:decoration-primary underline underline-offset-4 transition-colors"
             >
               {t(key)}
               {external && <span className="sr-only"> ({opensInNewTab})</span>}

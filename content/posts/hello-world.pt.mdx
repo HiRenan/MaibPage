@@ -1,33 +1,33 @@
 ---
 title: 'Primeiro commit'
-description: 'O que quero registrar neste blog e como os posts são publicados direto do repositório.'
+description: 'O que aprendi escrevendo sobre engenharia de IA em dois idiomas e como o site confere cada publicação.'
 date: '2026-06-21'
+updated: '2026-12-26'
 tags: ['meta', 'build-in-public']
 ---
 
-Este é o primeiro post do blog. Criei o site para reunir meu trabalho e registrar o
-que aprendo enquanto construo a MAIB. Como o assunto aqui é engenharia de IA, quis
-deixar a própria implementação aberta e fácil de conferir.
+Em junho, fiz o primeiro commit deste blog com uma ideia simples. Queria poder mostrar uma decisão de engenharia, contar por que tomei aquele caminho e deixar o código perto o bastante para alguém discordar de mim.
+
+Se você chegou agora, dá para começar pela pergunta que mais te interessa.
 
 ## O que vou publicar
 
-Vou escrever sobre Claude Code, programação determinística de LLM, arquitetura e
-os problemas que aparecem no desenvolvimento. A ideia é publicar o que realmente
-usei, incluindo tentativas que não deram certo e decisões que mudaram no caminho.
+- [Quem garante que a IA não alterou um placar?](/blog/mandatometro) No Mandatômetro, o modelo redige o texto e o programa mantém os dados da votação.
+- [Como duas empresas com as mesmas respostas recebem a mesma nota?](/blog/scoring) Na residência no SENAI, separei a classificação da análise escrita.
+- [O que mudou quando passei a coordenar agentes no Orca?](/blog/ai-as-po) Compartilhei o fluxo, os diagramas da palestra na UFSC e o que revisei depois.
+
+Uma coisa que esses projetos têm em comum é que um resultado convincente pode estar errado. Por isso, sempre que possível, deixo junto um teste que dá para repetir.
 
 ## Como os posts são publicados
 
-Cada post é um arquivo MDX dentro do repositório. O frontmatter passa por um schema
-durante o build; se algum campo estiver errado, o build falha. O arquivo
-`lib/posts.ts` lê, valida e ordena os posts:
+Um exemplo está neste próprio post. Para cada artigo, mantenho dois arquivos MDX com o mesmo nome base. Um termina em `.pt.mdx` e o outro em `.en.mdx`. Esse nome também vira o endereço do artigo. Posso melhorar o título sem quebrar um link que já compartilhei.
 
 ```ts
 import { getAllPosts } from '@/lib/posts';
 
-const posts = getAllPosts('pt'); // ordenados por data, já validados
+const posts = getAllPosts('pt');
 ```
 
-O pipeline também aplica o destaque de código e mantém uma largura confortável
-para leitura. Todo o código do site está aberto no
-[repositório](https://github.com/HiRenan/MaibPage). Quando alguma decisão daqui
-render uma lição útil, ela vira post.
+Antes de montar a lista, o [código de indexação](https://github.com/HiRenan/MaibPage/blob/develop/lib/posts.ts) valida título, descrição e data. Se faltar uma tradução sem uma exceção explícita, a geração do site para e aponta qual arquivo está faltando.
+
+O teste mais interessante vem depois. Abra um dos artigos e troque o idioma no cabeçalho. Você deve continuar na mesma história.

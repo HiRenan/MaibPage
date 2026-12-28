@@ -9,8 +9,11 @@ import { Awards, type AwardEntry } from '@/components/experience/awards';
 import { ORG_LOGOS } from '@/components/experience/org-logos';
 import { SkillGroup } from '@/components/experience/skill-group';
 import { Timeline, type TimelineEntry } from '@/components/experience/timeline';
+import { TalkList } from '@/components/talk-list';
 import { Container } from '@/components/ui/container';
 import { DashedDivider } from '@/components/ui/dashed-divider';
+import { Section } from '@/components/ui/section';
+import { AWARD_LINKS } from '@/data/award-links';
 import {
   awards,
   education,
@@ -20,7 +23,7 @@ import {
   type SkillCategory,
 } from '@/data/experience';
 import { routing } from '@/i18n/routing';
-import { hreflangAlternates, ogImagePath } from '@/lib/seo';
+import { ogImagePath, openGraphBase, pageAlternates } from '@/lib/seo';
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -38,11 +41,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: t('metaTitle'),
     description: t('lead'),
-    alternates: {
-      canonical: `/${locale}/experience`,
-      languages: hreflangAlternates((l) => `/${l}/experience`),
-    },
+    alternates: pageAlternates(locale, (l) => `/${l}/experience`),
     openGraph: {
+      ...openGraphBase(locale),
       type: 'website',
       url: `/${locale}/experience`,
       images: [{ url: ogImagePath(ogTitle), width: 1200, height: 630, alt: ogTitle }],
@@ -81,11 +82,21 @@ export default async function ExperiencePage({ params }: Props) {
     description: item.description?.[locale],
   }));
 
-  const awardEntries: AwardEntry[] = awards.map((item) => ({
-    year: item.year,
-    event: item.event,
-    result: item.result[locale],
-  }));
+  const awardEntries: AwardEntry[] = awards.map((item) => {
+    const href = AWARD_LINKS[item.event];
+    return {
+      year: item.year,
+      event: item.event,
+      result: item.result[locale],
+      link: href
+        ? {
+            href,
+            label: t('experience.awardPost'),
+            srHint: `${item.event}, ${t('a11y.opensInNewTab')}`,
+          }
+        : undefined,
+    };
+  });
 
   const skillGroups = sortSkillGroups(skills);
   const categoryLabels: Record<SkillCategory, string> = {
@@ -108,6 +119,7 @@ export default async function ExperiencePage({ params }: Props) {
           <Timeline
             entries={experienceEntries}
             presentLabel={presentLabel}
+            locale={locale}
             projectsWithLabel={t('experience.projectsWith')}
           />
         </Section>
@@ -126,12 +138,21 @@ export default async function ExperiencePage({ params }: Props) {
     });
   }
 
+  sections.push({
+    key: 'talks',
+    node: (
+      <Section id="experience-talks" heading={t('talks.heading')}>
+        <TalkList />
+      </Section>
+    ),
+  });
+
   if (educationEntries.length > 0) {
     sections.push({
       key: 'education',
       node: (
         <Section id="experience-education" heading={t('experience.sections.education')}>
-          <Timeline entries={educationEntries} presentLabel={presentLabel} />
+          <Timeline entries={educationEntries} presentLabel={presentLabel} locale={locale} />
         </Section>
       ),
     });
@@ -174,18 +195,5 @@ export default async function ExperiencePage({ params }: Props) {
         </Fragment>
       ))}
     </Container>
-  );
-}
-
-// Seção da página: kicker mono ▸ + conteúdo, espelhando o padrão da About.
-function Section({ id, heading, children }: { id: string; heading: string; children: ReactNode }) {
-  return (
-    <section aria-labelledby={id} className="flex flex-col gap-6">
-      <h2 id={id} className="text-muted-foreground font-mono text-sm font-medium tracking-[0.12em]">
-        <span aria-hidden>▸ </span>
-        {heading}
-      </h2>
-      {children}
-    </section>
   );
 }

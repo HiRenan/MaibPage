@@ -1,11 +1,14 @@
 import { describe, expect, it } from 'vitest';
 
+import { awards } from '@/data/experience';
 import type { Post } from '@/lib/posts';
 import {
   blogPostingJsonLd,
   hreflangAlternates,
   ogImagePath,
   ogImageUrl,
+  openGraphBase,
+  pageAlternates,
   personJsonLd,
   SITE_URL,
 } from '@/lib/seo';
@@ -52,13 +55,45 @@ describe('hreflangAlternates', () => {
   });
 });
 
+describe('pageAlternates', () => {
+  it('canonical do idioma, hreflang completo e o feed RSS do idioma', () => {
+    expect(pageAlternates('pt', (l) => `/${l}/about`)).toEqual({
+      canonical: '/pt/about',
+      languages: { 'pt-BR': '/pt/about', en: '/en/about', 'x-default': '/en/about' },
+      types: { 'application/rss+xml': '/api/rss/pt.xml' },
+    });
+  });
+
+  it('respeita os locales existentes de um post', () => {
+    expect(pageAlternates('pt', (l) => `/${l}/blog/x`, ['pt']).languages).toEqual({
+      'pt-BR': '/pt/blog/x',
+      'x-default': '/pt/blog/x',
+    });
+  });
+});
+
+describe('openGraphBase', () => {
+  it('nome do site e locale no formato do Open Graph', () => {
+    expect(openGraphBase('pt')).toEqual({ siteName: 'MAIB · Renan Mocelin', locale: 'pt_BR' });
+    expect(openGraphBase('en').locale).toBe('en_US');
+  });
+});
+
 describe('personJsonLd', () => {
+  it('cidade e prêmios vêm no idioma da página', () => {
+    const ld = personJsonLd('en');
+    expect(ld.address).toMatchObject({ addressLocality: 'Florianópolis', addressCountry: 'BR' });
+    const award = ld.award as string[];
+    expect(award).toHaveLength(awards.length);
+    expect(award[0]).toContain(awards[0]?.result.en);
+  });
+
   it('Person com worksFor MAIB e sameAs = github + linkedin (sem email)', () => {
     const ld = personJsonLd('pt');
     expect(ld['@type']).toBe('Person');
     expect(ld.name).toBe('Renan Mocelin');
     expect(ld.url).toBe(SITE_URL);
-    expect(ld.image).toBe(`${SITE_URL}/avatar-512.jpg`);
+    expect(ld.image).toBe(`${SITE_URL}/renan-mocelin.png`);
     expect(ld.worksFor).toMatchObject({ '@type': 'Organization', name: 'MAIB', url: SITE_URL });
     const sameAs = ld.sameAs as string[];
     expect(sameAs).toContain('https://github.com/HiRenan');
@@ -90,6 +125,9 @@ describe('blogPostingJsonLd', () => {
     expect(ld.headline).toBe('Olá, mundo');
     expect(ld.description).toBe('um post');
     expect(ld.datePublished).toBe('2026-06-21');
+    const revision = blogPostingJsonLd({ ...post, updated: '2026-12-26' }, 'pt');
+    expect(revision.datePublished).toBe('2026-06-21');
+    expect(revision.dateModified).toBe('2026-12-26');
     expect(ld.inLanguage).toBe('pt-BR');
     expect(ld.author).toMatchObject({ '@type': 'Person', name: 'Renan Mocelin' });
     expect(ld.image).toBe(ogImageUrl('Olá, mundo'));

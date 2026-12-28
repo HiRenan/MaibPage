@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import type { RefObject } from 'react';
 import { Dialog } from 'radix-ui';
 
+import type { MenuContent } from '@/components/command-menu';
 import {
   Command,
   CommandEmpty,
@@ -17,16 +18,21 @@ import {
 } from '@/components/ui/command';
 import { usePathname, useRouter } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
-import type { PostCommandItem } from '@/lib/posts';
+import { formatDate } from '@/lib/dates';
 
-type CommandPaletteProps = {
+type CommandPaletteProps = MenuContent & {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   search: string;
   onSearchChange: (search: string) => void;
   triggerRef?: RefObject<HTMLButtonElement | null>;
-  posts: PostCommandItem[];
 };
+
+// Aceita também nomes sem acento, como "mandatometro".
+function searchable(value: string) {
+  const plain = value.normalize('NFD').replace(/\p{M}/gu, '');
+  return plain === value ? value : `${value} ${plain}`;
+}
 
 const navItems = [
   { href: '/', key: 'home', Icon: Home },
@@ -47,6 +53,7 @@ export function CommandPalette({
   onSearchChange,
   triggerRef,
   posts,
+  projects,
 }: CommandPaletteProps) {
   const t = useTranslations('command');
   const tNav = useTranslations('nav');
@@ -75,7 +82,8 @@ export function CommandPalette({
             // Devolve o foco ao trigger (a11y): Radix não restaura sozinho porque
             // a abertura é por estado manual, não por Dialog.Trigger.
             event.preventDefault();
-            triggerRef?.current?.focus();
+            // O botão fica no topo. Devolver o foco não deve tirar o projeto da tela.
+            triggerRef?.current?.focus({ preventScroll: true });
           }}
           className="border-border bg-popover/80 fixed inset-x-4 top-[15vh] z-50 mx-auto max-w-xl origin-top overflow-hidden rounded-sm border shadow-2xl shadow-black/40 backdrop-blur-xl outline-none data-[state=closed]:animate-[cmdk-panel-out_140ms_ease-out] data-[state=open]:animate-[cmdk-panel-in_240ms_var(--ease-out-expo)]"
         >
@@ -118,7 +126,22 @@ export function CommandPalette({
 
               <CommandSeparator />
 
-              {/* Posts do locale atual (MAI-483): cmdk filtra por título + tags (value). */}
+              <CommandGroup heading={tNav('projects')}>
+                {projects.map(({ name, href, stack }) => (
+                  <CommandItem
+                    key={href}
+                    value={`${searchable(name)} ${stack.join(' ')}`}
+                    onSelect={() => run(() => router.push(href))}
+                  >
+                    <FolderGit2 aria-hidden />
+                    <span>{name}</span>
+                    <CommandShortcut>↵</CommandShortcut>
+                  </CommandItem>
+                ))}
+              </CommandGroup>
+
+              <CommandSeparator />
+
               <CommandGroup heading={t('group.posts')}>
                 {posts.length === 0 ? (
                   <p className="text-muted-foreground px-2.5 py-2 font-mono text-sm">
@@ -128,13 +151,13 @@ export function CommandPalette({
                   posts.map((post) => (
                     <CommandItem
                       key={post.slug}
-                      value={`${post.title} ${post.tags.join(' ')}`}
+                      value={`${searchable(post.title)} ${post.slug} ${post.tags.join(' ')}`}
                       onSelect={() => run(() => router.push(post.href))}
                     >
                       <FileText aria-hidden />
                       <span>{post.title}</span>
-                      <span className="text-muted-foreground ml-auto shrink-0 font-mono text-xs whitespace-nowrap tabular-nums">
-                        {post.date}
+                      <span className="text-muted-foreground ml-auto shrink-0 font-mono text-xs whitespace-nowrap">
+                        {formatDate(post.date, locale)}
                       </span>
                     </CommandItem>
                   ))

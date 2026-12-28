@@ -81,8 +81,9 @@ export function TableOfContents({ headings }: { headings: Heading[] }) {
 
       {/* xl+: aside na goteira direita. `absolute inset-y-0` (não só top-0) faz o
           aside cobrir toda a altura do Container relative — sem isso o <nav>
-          sticky não teria curso. Out of flow → a coluna de prosa não se mexe. */}
-      <aside className="absolute inset-y-0 left-full ml-8 hidden w-56 xl:block">
+          sticky não teria curso. O pt-28 é o respiro do topo da página: o índice
+          começa na altura do título. Out of flow → a coluna de prosa não se mexe. */}
+      <aside className="absolute inset-y-0 left-full ml-8 hidden w-56 pt-28 xl:block">
         <nav aria-label={t('tocAriaLabel')} className="sticky top-24">
           <p className="text-muted-foreground mb-3 font-mono text-xs tracking-wide uppercase">
             {t('tocTitle')}

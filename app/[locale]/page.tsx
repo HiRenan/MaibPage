@@ -3,18 +3,19 @@ import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 
+import { Career } from '@/components/home/career';
 import { FeaturedPosts } from '@/components/home/featured-posts';
+import { FeaturedProjects } from '@/components/home/featured-projects';
 import { Hero } from '@/components/home/hero';
 import { JsonLd } from '@/components/json-ld';
 import { MaibBlock } from '@/components/maib-block';
-import { CascadeList } from '@/components/ui/cascade-list';
+import { TalkList } from '@/components/talk-list';
 import { Container } from '@/components/ui/container';
 import { DashedDivider } from '@/components/ui/dashed-divider';
-import { MonoTag } from '@/components/ui/mono-tag';
-import { Link } from '@/i18n/navigation';
+import { Section } from '@/components/ui/section';
 import { routing } from '@/i18n/routing';
 import { getFeaturedPosts, type Locale } from '@/lib/posts';
-import { ogImagePath, personJsonLd } from '@/lib/seo';
+import { ogImagePath, openGraphBase, personJsonLd } from '@/lib/seo';
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -33,6 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     openGraph: {
+      ...openGraphBase(locale),
       type: 'website',
       url: `/${locale}`,
       images: [{ url: ogImagePath(ogTitle), width: 1200, height: 630, alt: ogTitle }],
@@ -50,54 +52,37 @@ export default async function HomePage({ params }: Props) {
   }
   setRequestLocale(locale);
 
-  const t = await getTranslations('home');
-  const featured = getFeaturedPosts(locale as Locale, 3);
-  const tags = t.raw('about.tags') as string[];
+  const t = await getTranslations('talks');
+  const posts = getFeaturedPosts(locale as Locale, 3);
 
+  // Ordem da jornada: quem é e a prova (hero), o trabalho, o caminho, o que ensina, o
+  // que escreve e, quieta no fim, a oferta da MAIB. Projetos, trajetória e palestras
+  // saem de data/*.ts; os posts, do índice do blog.
   return (
     <Container size="sm" className="flex flex-col py-20 sm:py-28">
       <JsonLd data={personJsonLd(locale as Locale)} />
       <Hero />
 
-      <DashedDivider className="my-12" />
+      <DashedDivider className="my-14" />
+      <FeaturedProjects />
 
-      {/* Sobre curto: o que o blog cobre + áreas em mono, com "leia mais" pra página
-          /about (F8 — antes era rota morta). Posição e prova moram no hero. */}
-      <section className="flex flex-col gap-6">
-        <p className="text-muted-foreground text-pretty">{t('about.p3')}</p>
-        <CascadeList className="flex flex-wrap gap-2">
-          {tags.map((tag) => (
-            <li key={tag}>
-              <MonoTag size="sm">{tag}</MonoTag>
-            </li>
-          ))}
-        </CascadeList>
-        <Link
-          href="/about"
-          className="group text-muted-foreground hover:text-primary focus-visible:text-primary duration-base ease-out-expo self-start font-mono text-sm underline-offset-4 transition-colors hover:underline"
-        >
-          {t('about.readMore')}{' '}
-          <span
-            aria-hidden
-            className="duration-base ease-out-expo inline-block transition group-hover:translate-x-1 group-focus-visible:translate-x-1"
-          >
-            →
-          </span>
-        </Link>
-      </section>
+      <DashedDivider className="my-14" />
+      <Career />
 
-      {/* Featured só aparece se há post — evita seção (e divisor) órfãos sem conteúdo. */}
-      {featured.length > 0 && (
+      <DashedDivider className="my-14" />
+      <Section id="home-talks" heading={t('heading')}>
+        <TalkList />
+      </Section>
+
+      {/* Posts só aparecem se há post: evita seção (e divisor) órfãos sem conteúdo. */}
+      {posts.length > 0 && (
         <>
-          <DashedDivider className="my-12" />
-          <FeaturedPosts posts={featured} />
+          <DashedDivider className="my-14" />
+          <FeaturedPosts posts={posts} />
         </>
       )}
 
-      <DashedDivider className="my-12" />
-
-      {/* CTA quieto: a pessoa puxa (hero/bio/blog), a oferta MAIB fecha aqui embaixo
-          (MaibBlock: oferta + email + LinkedIn), sem hard-sell e sem inventar /contact. */}
+      <DashedDivider className="my-14" />
       <MaibBlock />
     </Container>
   );

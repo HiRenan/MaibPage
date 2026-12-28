@@ -1,0 +1,47 @@
+---
+title: 'How Mandatômetro keeps AI from changing vote counts'
+description: 'How I separated official records, AI drafts and human review so editors could explain a vote even when the model failed.'
+date: '2026-12-26'
+tags: ['ai', 'claude', 'python', 'typescript']
+---
+
+“The House voted to fast-track a bill” and “the House passed a bill” both make plausible headlines. They tell a reader very different things about what just happened.
+
+That distinction shaped my work on [Mandatômetro](https://mandatometro.com.br/), a civic education project our team built for Hack Brasil 2026. I built the AI drafting workflow and the review interface. My part started with an official record and ended on the screen of the editor checking the story.
+
+## Two headlines, two different claims
+
+Open the [second issue of our legislative digest](https://mandatometro.com.br/edicoes/2) and compare items 6 and 9. Both concern education. One reports a vote in Brazil’s Chamber of Deputies. The other describes a law. Each includes a link to the official source and the date we retrieved it.
+
+If I simply asked a model to simplify the topic, “the rules have changed” might sound perfectly natural in either piece. The first editorial question is much narrower. **What does the record actually say happened?**
+
+## Who gets to write the vote count
+
+For a vote, the application assembles the facts, filters the material and gives Claude a specific writing assignment. It can propose a headline and a list of explanatory paragraphs. The application supplies dates, vote counts and links.
+
+You can see the boundary in the [drafting code](https://github.com/HiRenan/mandatometro/blob/b073123fad4765921b9f36a4ebb47a9a8e545b95/apps/backend/src/mandatometro/ia/redacao.py). The application checks how the response ended, validates the fields with Pydantic and looks for problems that can slip through a structural check.
+
+Here is a fictional response with the expected shape. The field names and text are in Brazilian Portuguese.
+
+```json
+{
+  "titulo": "Câmara vota proposta sobre escolas",
+  "explicacao": ["A proposta recebeu 312 votos."]
+}
+```
+
+The validator rejects the draft because the explanation contains digits. That rule is easy to enforce in code. Distinguishing a vote to fast-track a bill from a vote to pass it takes a closer look at the wording and the source.
+
+## When one story fails
+
+If the provider fails, cuts a response short or returns invalid content, the item stays in the draft issue. The application keeps the proposal identifier and flags the copy as pending. An editor can write it by hand while work on the other stories continues.
+
+That detail changed what I needed to test. An invalid response has two acceptance criteria. The generated copy must stay out of the draft, and the story must remain available to the person reviewing it.
+
+The [drafting tests](https://github.com/HiRenan/mandatometro/blob/b073123fad4765921b9f36a4ebb47a9a8e545b95/apps/backend/tests/test_edicao_redacao.py) cover invalid responses, refusals and provider failures. The [TypeScript review interface](https://github.com/HiRenan/mandatometro/blob/b073123fad4765921b9f36a4ebb47a9a8e545b95/apps/web/src/lib/painel/use-revisao.ts) puts the issue back in the hands of the editorial team before publication.
+
+## A check readers can repeat
+
+The November 21–27 issue has 13 entries. To check any one of them, I’d open the source, underline the verb in the headline and find the passage that supports that verb. Any reader can do the same.
+
+It’s a question I now carry into other AI products. If a sentence looks wrong, how many steps does it take to find the evidence and fix the copy?

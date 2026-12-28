@@ -8,9 +8,10 @@
 
 export type LocalizedText = { pt: string; en: string };
 
-// Link externo do projeto. `kind` escolhe o rótulo (messages.projects.links[kind]);
-// a página resolve o texto antes de passar pro card.
-export type ProjectLink = { kind: 'repo' | 'demo'; href: string };
+// Estudos de caso seguem o idioma da página; demos e repositórios são externos.
+export type ProjectLink =
+  | { kind: 'repo' | 'demo'; href: string }
+  | { kind: 'article'; href: `/blog/${string}` };
 
 export type Project = {
   name: string;
@@ -35,47 +36,117 @@ export function sortProjects(items: Project[]): Project[] {
 
 export const projects: Project[] = [
   {
-    name: 'IGNITE',
+    name: 'Mandatômetro',
     year: '2026',
-    role: { pt: 'Desenvolvedor', en: 'Developer' },
-    description: {
-      // Mesma conquista registrada no award ActInSpace em data/experience.ts.
-      pt: "Projeto de imagens de satélite criado para o desafio 'seeing the unseen, from space'. Com ele, a equipe ganhou o Airbus Prize na final mundial do ActInSpace 2026, em Bordeaux, representando o Brasil.",
-      en: "A satellite imagery project built for the 'seeing the unseen, from space' challenge. It won the Airbus Prize at the ActInSpace 2026 world final in Bordeaux, representing Brazil.",
+    role: {
+      pt: 'Engenharia de IA e interface de revisão · Hack Brasil',
+      en: 'AI engineering and editorial tools · Hack Brasil',
     },
-    stack: ['React', 'Vite', 'JavaScript'],
+    description: {
+      pt: 'Como explicar uma votação sem mudar o que foi decidido? Criei o fluxo que transforma dados oficiais em rascunhos com Claude e a tela onde a equipe confere o texto antes de publicar. A segunda edição reuniu 13 itens com links para as fontes.',
+      en: 'How do you explain a vote without changing its meaning? I built the pipeline that turns official records into drafts with Claude and the interface editors use to check each story. Our second issue has 13 entries, each linked to its source.',
+    },
+    stack: ['Python', 'Pydantic', 'Claude', 'TypeScript'],
     links: [
-      { kind: 'repo', href: 'https://github.com/HiRenan/ignite-team' },
-      { kind: 'demo', href: 'https://ignite-khaki-six.vercel.app' },
+      { kind: 'demo', href: 'https://mandatometro.com.br/edicoes/2' },
+      { kind: 'repo', href: 'https://github.com/HiRenan/mandatometro' },
+      { kind: 'article', href: '/blog/mandatometro' },
     ],
     featured: true,
   },
   {
-    name: 'MaibPage',
+    name: 'SENAI/SC',
     year: '2026',
-    role: { pt: 'Autor e desenvolvedor', en: 'Author and developer' },
-    description: {
-      pt: 'É o site que você está lendo. Fiz em PT e EN, com blog em MDX, paleta ⌘K e um design system dark anti-neon em OKLCH. Um script confere o contraste WCAG. No desenvolvimento, uso dois terminais: um implementa e o outro revisa.',
-      en: 'This is the site you are reading. I built it in PT and EN with an MDX blog, a ⌘K palette, and a dark anti-neon design system in OKLCH. A script checks WCAG contrast. During development, I use two terminals: one implements and the other reviews.',
+    role: {
+      pt: 'Diagnóstico de maturidade em IA · Residência',
+      en: 'AI readiness assessment · Residency',
     },
-    stack: ['Next.js 16', 'TypeScript', 'MDX', 'Tailwind', 'next-intl'],
+    description: {
+      pt: 'Desenvolvi uma plataforma que adapta as perguntas à realidade de cada empresa. Regras em TypeScript calculam a nota. Uma integração opcional com Claude sugere próximos passos no relatório em PDF. A plataforma entrou em produção.',
+      en: 'I built an assessment that adapts its questions to each business. TypeScript rules calculate the score. An optional Claude integration suggests next steps in a PDF report. The platform went into production.',
+    },
+    stack: ['TypeScript', 'Next.js', 'PostgreSQL', 'Amazon Bedrock'],
+    links: [{ kind: 'article', href: '/blog/scoring' }],
+    featured: true,
+  },
+  {
+    name: 'IGNITE',
+    year: '2026',
+    role: {
+      pt: 'Desenvolvedor na equipe brasileira · ActInSpace',
+      en: 'Developer on the Brazilian team · ActInSpace',
+    },
+    description: {
+      pt: 'Nossa equipe propôs usar imagens de satélite para identificar onde a vegetação ameaça linhas de energia e orientar inspeções. Vencemos a etapa brasileira e recebemos o Airbus Prize na final mundial em Bordeaux, na França.',
+      en: 'Our team proposed using satellite imagery to flag vegetation risks along power lines and guide inspections. We won the Brazilian round and received the Airbus Prize at the world final in Bordeaux, France.',
+    },
+    stack: ['React', 'Vite', 'JavaScript'],
     links: [
-      { kind: 'repo', href: 'https://github.com/HiRenan/MaibPage' },
-      { kind: 'demo', href: 'https://maib.com.br' },
+      { kind: 'demo', href: 'https://ignite-khaki-six.vercel.app/' },
+      { kind: 'repo', href: 'https://github.com/HiRenan/ignite-team' },
     ],
     featured: true,
   },
   {
     name: 'CortAI',
     year: '2025',
-    role: { pt: 'Desenvolvedor', en: 'Developer' },
+    role: { pt: 'Desenvolvedor · 2º lugar no AKCIT', en: 'Developer · Second place at AKCIT' },
     description: {
-      // Colocação confirmada pelo Renan: CortAI é o projeto do AKCIT 2025 (2º lugar).
-      pt: 'Ferramenta que usa IA multimodal para gerar vários cortes de mídia em tempo real. Ficou em 2º lugar no AKCIT 2025.',
-      en: 'A tool that uses multimodal AI to generate multiple media clips in real time. It placed second at AKCIT 2025.',
+      pt: 'Encontrar um bom trecho de uma transmissão pode levar mais tempo que editar o clipe. Ajudei a construir uma ferramenta que combina áudio, imagem e transcrição para sugerir destaques e gerar vídeos curtos com legendas.',
+      en: 'Finding the right moment in a long recording can take longer than editing the clip. I helped build a tool that combines audio, video and transcripts to spot highlights and generate captioned clips.',
     },
-    stack: ['Python', 'Generative AI', 'Multimodal'],
+    stack: ['Python', 'FastAPI', 'React'],
     links: [{ kind: 'repo', href: 'https://github.com/HiRenan/CortAI' }],
+  },
+  {
+    name: 'DevQuest',
+    year: '2026',
+    role: { pt: 'Autor · Projeto de IA generativa', en: 'Creator · Generative AI project' },
+    description: {
+      pt: 'Criei três formas de explorar uma carreira em tecnologia. A pessoa pode conversar com um mentor, pedir sugestões sobre o currículo ou enviar um repositório do GitHub para análise técnica. Cada análise tem seu próprio formato de resposta.',
+      en: 'I built a career mentor for developers. Users can pick up a previous conversation, get feedback on a résumé or request a technical review of a GitHub repository. Each review has its own structured response format.',
+    },
+    stack: ['LLMs', 'JSON', 'GitHub'],
+    links: [{ kind: 'repo', href: 'https://github.com/HiRenan/MAIBIA' }],
+  },
+  {
+    name: 'Freedom.AI · SDR',
+    year: '2026',
+    role: {
+      pt: 'Engenheiro de IA · Qualificação comercial',
+      en: 'AI engineer · Lead qualification',
+    },
+    description: {
+      pt: 'Trabalhei em um agente que coleta informações durante a conversa e encaminha o contato para a equipe comercial. Preservei o histórico na transferência para que o cliente pudesse continuar de onde parou.',
+      en: 'I worked on an agent that gathers information in conversation and hands the lead over to the sales team. I kept the conversation history intact so the customer could pick up where they left off.',
+    },
+    stack: [],
+    links: [],
+  },
+  {
+    name: 'Freedom.AI · AIOps',
+    year: '2026',
+    role: {
+      pt: 'Investigação de incidentes · Prova de conceito',
+      en: 'Incident investigation · Proof of concept',
+    },
+    description: {
+      pt: 'Combinei detecção de anomalias com um agente que organiza hipóteses sobre a causa de um incidente. A pessoa que investiga pode conferir as evidências de cada hipótese antes de tirar uma conclusão.',
+      en: 'I combined anomaly detection with an agent that organizes possible causes of an incident. Investigators can review the evidence for each hypothesis before drawing a conclusion.',
+    },
+    stack: [],
+    links: [],
+  },
+  {
+    name: 'Americas TechGuard',
+    year: '2026',
+    role: { pt: 'Análise de dados geográficos', en: 'Geospatial data analysis' },
+    description: {
+      pt: 'Usei imagens de satélite para estudar o risco de inundação. Analisei a cobertura vegetal pelo NDVI, um índice que compara a luz vermelha e a infravermelha refletidas pela superfície.',
+      en: 'I used satellite imagery to study flood risk. I examined vegetation cover using NDVI, an index that compares the red and near-infrared light reflected by the surface.',
+    },
+    stack: ['NDVI'],
+    links: [],
   },
   {
     name: 'TinyML HAR',
@@ -87,5 +158,22 @@ export const projects: Project[] = [
     },
     stack: ['C', 'ESP32-S3', 'TensorFlow Lite Micro', 'TinyML'],
     links: [{ kind: 'repo', href: 'https://github.com/HiRenan/uci_har_tinyml' }],
+  },
+  {
+    name: 'MaibPage',
+    year: '2026',
+    role: {
+      pt: 'Autor e desenvolvedor · Portfólio pessoal',
+      en: 'Author and developer · Personal portfolio',
+    },
+    description: {
+      pt: 'Este site também é um projeto de engenharia. Escrevo os artigos em português e inglês. Se faltar uma tradução, a verificação dos posts avisa antes da publicação. Um script mede o contraste da paleta de cores.',
+      en: 'I write this site in Portuguese and English. The build flags missing translations before articles go live, and a separate script checks the contrast of the color palette.',
+    },
+    stack: ['Next.js', 'TypeScript', 'MDX', 'Tailwind', 'next-intl'],
+    links: [
+      { kind: 'repo', href: 'https://github.com/HiRenan/MaibPage' },
+      { kind: 'article', href: '/blog/oklch-contrast' },
+    ],
   },
 ];

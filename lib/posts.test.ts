@@ -22,6 +22,27 @@ function rawPost(slug: string, lang: string, date: string, extra = '') {
 }
 
 describe('frontmatterSchema', () => {
+  it('preserva a publicação e recusa revisões retroativas', () => {
+    const article = rawPost(
+      'artigo',
+      'pt',
+      '2026-06-21',
+      "updated: '2026-12-26'\nfallback: true\n",
+    );
+    expect(buildPostIndex([article])[0]).toMatchObject({
+      date: '2026-06-21',
+      updated: '2026-12-26',
+    });
+    expect(
+      frontmatterSchema.safeParse({
+        title: 't',
+        description: 'd',
+        date: '2026-06-21',
+        updated: '2026-06-20',
+      }).success,
+    ).toBe(false);
+  });
+
   it('aceita frontmatter válido e aplica defaults (tags [], fallback false)', () => {
     const parsed = frontmatterSchema.parse({ title: 't', description: 'd', date: '2026-06-21' });
     expect(parsed.tags).toEqual([]);

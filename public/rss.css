@@ -1,0 +1,108 @@
+/*
+  Estilo do feed RSS aberto no navegador (lib/rss.ts). O XML não carrega o CSS do
+  Next, então os tokens abaixo repetem o app/globals.css; o lib/rss.test.ts confere.
+*/
+@namespace html 'http://www.w3.org/1999/xhtml';
+
+:root {
+  color-scheme: dark;
+  --background: oklch(0.17 0.006 70);
+  --foreground: oklch(0.92 0.012 85);
+  --card: oklch(0.205 0.007 70);
+  --muted-foreground: oklch(0.722 0.014 75);
+  --border: oklch(0.32 0.008 72);
+  --primary: oklch(0.7 0.142 58);
+  --ring: oklch(0.7 0.142 58);
+
+  display: block;
+  background: var(--background);
+  color: var(--foreground);
+  font:
+    1rem/1.6 ui-sans-serif,
+    system-ui,
+    sans-serif;
+}
+
+/* Os dados do feed ficam pro leitor de RSS; na tela aparece só o <main> em XHTML. */
+channel {
+  display: none;
+}
+
+html|main {
+  display: block;
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+html|h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+html|h2 {
+  margin: 2.5rem 0 0.75rem;
+  padding-top: 2.5rem;
+  border-top: 1px dashed var(--border);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+html|p {
+  margin: 0.5rem 0 0;
+  color: var(--muted-foreground);
+}
+
+html|code {
+  display: block;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+  background: var(--card);
+  color: var(--foreground);
+  font:
+    0.875rem/1.5 ui-monospace,
+    'SFMono-Regular',
+    monospace;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+html|ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+html|li {
+  padding: 1rem 0;
+}
+
+html|a {
+  color: var(--primary);
+  text-underline-offset: 4px;
+}
+
+html|li html|a {
+  color: var(--foreground);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+html|li html|a:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+html|a:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+html|time {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}

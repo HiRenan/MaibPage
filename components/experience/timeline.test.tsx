@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { FreedomAiLogo } from '@/components/experience/org-logos';
 import { Timeline, type TimelineEntry } from '@/components/experience/timeline';
@@ -23,25 +23,65 @@ const entries: TimelineEntry[] = [
 
 describe('Timeline', () => {
   it('renderiza as datas em <time> com dateTime machine-readable', () => {
-    render(<Timeline entries={entries} presentLabel="presente" />);
+    render(<Timeline entries={entries} presentLabel="presente" locale="pt" />);
 
-    const start = screen.getByText('2024-03');
+    const start = screen.getByText('mar 2024');
     expect(start.tagName).toBe('TIME');
     expect(start).toHaveAttribute('datetime', '2024-03');
 
-    const end = screen.getByText('2024-02');
+    const end = screen.getByText('fev 2024');
     expect(end.tagName).toBe('TIME');
     expect(end).toHaveAttribute('datetime', '2024-02');
   });
 
+  it('período de um ano só mostra o ano uma vez', () => {
+    render(
+      <Timeline
+        entries={[{ start: '2025', end: '2025', title: 'Bootcamp', subtitle: 'SENAI/SC' }]}
+        presentLabel="presente"
+        locale="pt"
+      />,
+    );
+    expect(screen.getAllByText('2025')).toHaveLength(1);
+    expect(screen.queryByText('→')).toBeNull();
+  });
+
+  it('meses do mesmo ano dividem o ano, e o <time> guarda a data inteira', () => {
+    render(
+      <Timeline
+        entries={[{ start: '2026-04', end: '2026-12', title: 'Cargo', subtitle: 'Empresa' }]}
+        presentLabel="presente"
+        locale="pt"
+      />,
+    );
+    expect(screen.getByText('abr')).toHaveAttribute('datetime', '2026-04');
+    expect(screen.getByText('dez 2026')).toHaveAttribute('datetime', '2026-12');
+  });
+
+  it('cursos do mesmo ano e instituição não colidem de chave', () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    render(
+      <Timeline
+        entries={[
+          { start: '2025', end: '2025', title: 'Bootcamp', subtitle: 'SENAI/SC' },
+          { start: '2025', end: '2025', title: 'Extensão', subtitle: 'SENAI/SC' },
+        ]}
+        presentLabel="presente"
+        locale="pt"
+      />,
+    );
+    expect(error).not.toHaveBeenCalled();
+    error.mockRestore();
+  });
+
   it("traduz o sentinela 'present' pro label, nunca renderiza a string crua", () => {
-    render(<Timeline entries={entries} presentLabel="presente" />);
+    render(<Timeline entries={entries} presentLabel="presente" locale="pt" />);
     expect(screen.getByText('presente')).toBeInTheDocument();
     expect(screen.queryByText('present')).toBeNull();
   });
 
   it('renderiza title, subtitle, description e stack (chips MonoTag)', () => {
-    render(<Timeline entries={entries} presentLabel="presente" />);
+    render(<Timeline entries={entries} presentLabel="presente" locale="pt" />);
     expect(screen.getByRole('heading', { name: 'Engenheiro de IA' })).toBeInTheDocument();
     expect(screen.getByText('Freedom.AI')).toBeInTheDocument();
     expect(screen.getByText('Coloca LLM em produção.')).toBeInTheDocument();
@@ -50,7 +90,7 @@ describe('Timeline', () => {
   });
 
   it('separa os itens com DashedDivider (n - 1 separadores)', () => {
-    render(<Timeline entries={entries} presentLabel="presente" />);
+    render(<Timeline entries={entries} presentLabel="presente" locale="pt" />);
     expect(screen.getAllByRole('separator')).toHaveLength(entries.length - 1);
   });
 
@@ -59,6 +99,7 @@ describe('Timeline', () => {
       <Timeline
         entries={[{ start: '2023', end: '2024', title: 'Residência em IA', subtitle: 'SENAI/SC' }]}
         presentLabel="presente"
+        locale="pt"
       />,
     );
     expect(screen.getByRole('heading', { name: 'Residência em IA' })).toBeInTheDocument();
@@ -79,6 +120,7 @@ describe('Timeline', () => {
           },
         ]}
         presentLabel="presente"
+        locale="pt"
       />,
     );
     const svg = container.querySelector('svg');
@@ -100,6 +142,7 @@ describe('Timeline', () => {
           },
         ]}
         presentLabel="presente"
+        locale="pt"
         projectsWithLabel="projetos com"
       />,
     );
@@ -121,6 +164,7 @@ describe('Timeline', () => {
           },
         ]}
         presentLabel="presente"
+        locale="pt"
       />,
     );
     expect(screen.queryByText('Altona')).toBeNull();
@@ -139,6 +183,7 @@ describe('Timeline', () => {
           },
         ]}
         presentLabel="presente"
+        locale="pt"
       />,
     );
     expect(screen.queryByRole('list')).toBeNull();

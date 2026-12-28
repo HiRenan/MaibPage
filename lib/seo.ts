@@ -1,3 +1,4 @@
+import { awards } from '@/data/experience';
 import { routing } from '@/i18n/routing';
 import type { Locale, Post } from '@/lib/posts';
 import { socialLinks } from '@/lib/social';
@@ -29,6 +30,28 @@ export function hreflangAlternates(
   return languages;
 }
 
+// Bloco `alternates` de uma página: canonical, hreflang e o feed do idioma. O Next
+// troca o `alternates` do layout inteiro quando a página define o dela, então o
+// <link> do RSS precisa vir junto, senão só a home anuncia o feed.
+export function pageAlternates(
+  locale: Locale,
+  pathFor: (locale: Locale) => string,
+  locales?: Locale[],
+) {
+  return {
+    canonical: pathFor(locale),
+    languages: hreflangAlternates(pathFor, locales),
+    types: { 'application/rss+xml': `/api/rss/${locale}.xml` },
+  };
+}
+
+// Campos de Open Graph iguais em toda página: nome do site e idioma do card.
+const OG_LOCALE: Record<Locale, string> = { pt: 'pt_BR', en: 'en_US' };
+
+export function openGraphBase(locale: Locale) {
+  return { siteName: 'MAIB · Renan Mocelin', locale: OG_LOCALE[locale] };
+}
+
 // kicker fixo do card (a marca; o título varia por página/post). Contrato F12.
 const OG_KICKER = 'maib.com.br';
 
@@ -48,7 +71,8 @@ export function ogImageUrl(title: string, kicker: string = OG_KICKER): string {
 const JOB_TITLE: Record<Locale, string> = { pt: 'Engenheiro de IA', en: 'AI Engineer' };
 
 // schema.org/Person pra HOME. sameAs = perfis externos (github + linkedin; o email
-// é external:false e fica de fora). worksFor = a MAIB (marca do site).
+// é external:false e fica de fora). worksFor = a MAIB (marca do site). Os prêmios saem
+// de data/experience.ts.
 export function personJsonLd(locale: Locale): Record<string, unknown> {
   return {
     '@context': 'https://schema.org',
@@ -57,8 +81,15 @@ export function personJsonLd(locale: Locale): Record<string, unknown> {
     url: SITE_URL,
     // Foto do Person (MAI-547): 512 quadrado absoluto. Sinal estruturado pro Google
     // (knowledge panel); não toca o card OG visual nem o favicon, que seguem a marca.
-    image: `${SITE_URL}/avatar-512.jpg`,
+    image: `${SITE_URL}/renan-mocelin.png`,
     jobTitle: JOB_TITLE[locale],
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Florianópolis',
+      addressRegion: 'SC',
+      addressCountry: 'BR',
+    },
+    award: awards.map((item) => `${item.event} ${item.year}: ${item.result[locale]}`),
     worksFor: { '@type': 'Organization', name: 'MAIB', url: SITE_URL },
     sameAs: socialLinks.filter((link) => link.external).map((link) => link.href),
   };
@@ -73,6 +104,7 @@ export function blogPostingJsonLd(post: Post, locale: Locale): Record<string, un
     headline: post.title,
     description: post.description,
     datePublished: post.date,
+    ...(post.updated && { dateModified: post.updated }),
     inLanguage: HREFLANG[locale],
     author: { '@type': 'Person', name: 'Renan Mocelin', url: SITE_URL },
     image: ogImageUrl(post.title),

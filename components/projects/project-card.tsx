@@ -1,14 +1,18 @@
 import { CascadeList } from '@/components/ui/cascade-list';
+import { ExternalLink } from '@/components/ui/external-link';
 import { MonoTag } from '@/components/ui/mono-tag';
+import type { ProjectLink } from '@/data/projects';
+import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/utils';
 
 export type ProjectCardLink = {
-  kind: 'repo' | 'demo';
+  kind: ProjectLink['kind'];
   href: string;
   label: string; // resolvido pelo locale na página (messages.projects.links[kind])
 };
 
 export type ProjectCardProps = {
+  id?: string; // âncora (projectAnchor), alvo dos destaques da home
   name: string;
   year: string;
   role: string;
@@ -16,19 +20,15 @@ export type ProjectCardProps = {
   stack: string[];
   links: ProjectCardLink[];
   newTabLabel: string; // messages.a11y.opensInNewTab, resolvido na página
+  featured?: boolean; // título grande e texto em foreground
+  heading?: 'h2' | 'h3'; // nível que cabe no outline de quem chama
 };
 
-// Estilo do link em ember, SEMPRE sublinhado (significado nunca só por cor —
-// daltônico-safe), espelhando o linkClass do MdxAnchor.
-const linkClass = cn(
-  'text-primary decoration-primary/40 font-medium underline underline-offset-2',
-  'duration-base ease-out-expo transition-colors hover:decoration-primary',
-);
-
-// Card de um projeto: ano em mono na coluna fixa à esquerda (alinha com Timeline/Awards),
-// conteúdo à direita. Apresentacional/server: a página resolve idioma e rótulos antes de
-// passar — props são string, nunca LocalizedText.
+// Um projeto: nome à esquerda e ano em mono na mesma linha de base, à direita. Aqui
+// quem puxa é o nome (na Timeline é a data), então o texto corre na coluna inteira.
+// Apresentacional/server: a página resolve idioma e rótulos antes de passar.
 export function ProjectCard({
+  id,
   name,
   year,
   role,
@@ -36,60 +36,62 @@ export function ProjectCard({
   stack,
   links,
   newTabLabel,
+  featured = false,
+  heading: Heading = 'h2',
 }: ProjectCardProps) {
   return (
-    <div className="grid grid-cols-1 gap-2 py-6 first:pt-0 last:pb-0 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-8">
-      <p className="text-muted-foreground font-mono text-sm">
-        <time dateTime={year}>{year}</time>
-      </p>
-      <div className="flex flex-col gap-2">
-        <div className="flex flex-col gap-0.5">
-          <h2 className="text-foreground font-medium text-pretty">{name}</h2>
-          <p className="text-muted-foreground text-sm">{role}</p>
+    <article id={id} className="flex scroll-mt-12 flex-col gap-4">
+      <div className="flex flex-col gap-1">
+        <div className="flex items-baseline justify-between gap-6">
+          <Heading
+            className={cn(
+              'text-foreground tracking-tight text-balance',
+              featured ? 'text-3xl font-bold sm:text-4xl' : 'text-xl font-semibold',
+            )}
+          >
+            {name}
+          </Heading>
+          <time dateTime={year} className="text-muted-foreground shrink-0 font-mono text-sm">
+            {year}
+          </time>
         </div>
-        <p className="text-muted-foreground text-pretty">{description}</p>
-        {stack.length > 0 && (
-          <CascadeList className="mt-1 flex flex-wrap items-center gap-2">
-            {stack.map((tech) => (
-              <li key={tech}>
-                <MonoTag size="sm">{tech}</MonoTag>
-              </li>
-            ))}
-          </CascadeList>
-        )}
-        {links.length > 0 && (
-          <ul className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-2">
-            {links.map((link) => (
-              <li key={link.kind}>
-                <ProjectLinkAnchor link={link} newTabLabel={newTabLabel} />
-              </li>
-            ))}
-          </ul>
-        )}
+        <p className="text-muted-foreground text-sm">{role}</p>
       </div>
-    </div>
-  );
-}
-
-// Link externo no padrão da casa (espelha o ramo externo de MdxAnchor): nova aba, rel
-// seguro, glifo ↗ (sinal além da cor) + texto sr-only pro leitor anunciar a nova aba.
-function ProjectLinkAnchor({ link, newTabLabel }: { link: ProjectCardLink; newTabLabel: string }) {
-  return (
-    <a
-      href={link.href}
-      className={cn('group', linkClass)}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      {link.label}
-      {/* ↗ desliza na própria diagonal no hover — sinal que aponta, não preenche. */}
-      <span
-        aria-hidden
-        className="duration-base ease-out-expo ml-0.5 inline-block font-mono text-sm transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-focus-visible:translate-x-0.5 group-focus-visible:-translate-y-0.5"
-      >
-        ↗
-      </span>
-      <span className="sr-only">{newTabLabel}</span>
-    </a>
+      <p className={cn('text-pretty', featured ? 'text-foreground' : 'text-muted-foreground')}>
+        {description}
+      </p>
+      {stack.length > 0 && (
+        <CascadeList className="flex flex-wrap items-center gap-2">
+          {stack.map((tech) => (
+            <li key={tech}>
+              <MonoTag size="sm">{tech}</MonoTag>
+            </li>
+          ))}
+        </CascadeList>
+      )}
+      {links.length > 0 && (
+        <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          {links.map((link) => (
+            <li key={link.kind}>
+              {link.kind === 'article' ? (
+                <Link
+                  href={link.href}
+                  className="text-primary decoration-primary/40 hover:decoration-primary font-medium underline underline-offset-2"
+                >
+                  {link.label}
+                  <span className="sr-only"> ({name})</span>
+                </Link>
+              ) : (
+                <ExternalLink
+                  href={link.href}
+                  label={link.label}
+                  srHint={`${name}, ${newTabLabel}`}
+                />
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+    </article>
   );
 }

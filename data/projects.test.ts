@@ -1,6 +1,19 @@
 import { describe, expect, it } from 'vitest';
 
-import { sortProjects, type Project } from '@/data/projects';
+import { projects, sortProjects, type Project } from '@/data/projects';
+import { getPostBySlug } from '@/lib/posts';
+
+it('encontra os artigos indicados por cada projeto nos dois idiomas', () => {
+  for (const { links } of projects) {
+    for (const link of links) {
+      if (link.kind !== 'article') continue;
+      const slug = link.href.slice('/blog/'.length);
+      for (const lang of ['pt', 'en'] as const) {
+        expect(getPostBySlug(slug, lang)?.slug).toBe(slug);
+      }
+    }
+  }
+});
 
 // Fixture mínima — só os campos que a ordenação olha (featured) + name pra asserção.
 function project(name: string, featured?: boolean): Project {

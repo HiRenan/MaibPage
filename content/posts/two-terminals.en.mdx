@@ -1,94 +1,41 @@
 ---
 title: 'The second terminal'
-description: 'How I separate implementation and review into two Claude Code sessions to reduce mistakes and bias.'
+description: 'How two accessibility issues slipped past a high Lighthouse score and changed the way I review code.'
 date: '2026-06-25'
+updated: '2026-12-26'
 tags: ['claude-code', 'workflow']
 ---
 
-I usually work with two Claude Code sessions open at the same time. The first one
-implements the task. The second receives the finished diff and looks for what the
-first one missed.
+Lighthouse scored the site at least 95 in every category. A comment in a code block was still hard to read, and three controls had accessible names that didn’t match their visible labels.
 
-I separate them because an agent can produce code that looks right, with green
-tests and a convincing summary, and still be wrong. The session that wrote the
-solution also has less distance from its own decisions.
+That’s why I kept a second terminal open. When I first wrote this in June, I split the work between two Claude Code sessions. One made the change. The other tried to reproduce the result. I now use [Orca](/blog/ai-as-po) to keep those jobs separate. I still decide whether the work meets the brief.
 
 ## Separate roles
 
-The first terminal is the **builder**. It takes the task, writes the code, and runs
-its own tests. The second is the **verifier**. It doesn't change production code;
-it starts from the diff and reviews the result independently.
+The first session gets the acceptance criteria, implements the change and runs the tests. The second starts with the original request and the code diff. I save the author’s summary for later.
 
-That distance changes the review. The verifier didn't follow every choice the
-builder made and doesn't need to defend the chosen approach. It follows a short
-checklist:
-
-- run typecheck, lint, tests, and build again;
-- read every changed line instead of treating the summary as proof;
-- repeat Lighthouse, contrast, and link audits when they are part of the task;
-- check that every changed file belongs to the request.
-
-After that review, I decide whether the work can become a commit or needs to go
-back to the builder.
+The order matters. Hand a reviewer a list of everything that passed and it’s easy to follow the list. Start with the request and it’s easier to spot the check that’s missing.
 
 ## Shared rules
 
-Both terminals receive the same project rules. `AGENTS.md` is the canonical file,
-mirrored in `CLAUDE.md` for tools that use it. The base has four principles:
+Both sessions read the repository conventions. On this site, for example, there’s a Portuguese and an English edition of each article. The same internal link can look fine in one language and take readers to the wrong edition in the other.
 
-```md
-## Base layer
-
-1. Think before coding: don't assume, surface tradeoffs, ask
-2. Simplicity first: the minimum that solves it, nothing speculative
-3. Surgical changes: touch only what the request requires
-4. Goal-driven: define the success criterion, loop until verified
-```
-
-Then come the rules specific to this site: settled decisions, anti-patterns,
-symmetric i18n, a preference for Server Components, design-system tokens, and the
-**hot files** that require confirmation before an edit.
-
-Keeping these rules in the repository avoids relying on session memory. Every
-agent starts with the same constraints and the same definition of done.
+I open the Portuguese page, follow the link, go back and switch languages. Then I follow the same path in English. It’s a small enough check for a reviewer to repeat independently.
 
 ## Decide before implementing
 
-When a choice would materially change the result, I settle it before opening the
-diff. The builder asks one question at a time, explains its recommendation, and
-waits for a decision. Anything it can discover in the repository gets investigated
-first.
+Before asking someone to “improve contrast,” I need to say what I want to preserve. Here I wanted to keep the dark palette, make comments visually distinct from code and be able to read both.
 
-This reduces the chance of implementing one interpretation in full and learning at
-the end that the request meant something else.
+A reviewer can now judge a proposed fix. A color that clears the threshold but makes comments indistinguishable from code only solves half the problem.
 
 ## What becomes an automatic safeguard
 
-Mechanical rules live in hooks and permissions, not reminders:
-
-```jsonc
-// .claude/settings.json
-"deny": [
-  "Bash(rm -rf *)",
-  "Bash(git push --force*)",
-  "Bash(git reset --hard*)"
-]
-```
-
-The hooks confirm hot files before an edit and run lint and formatting after every
-write. The safeguard still works even when nobody remembers to mention it in the
-prompt.
+I put the measurable part in a [contrast script](/blog/oklch-contrast). I can calculate the ratio for each pair of colors every time the palette changes. I still need to see where the color appears on the page.
 
 ## One case that justified the workflow
 
-During a Lighthouse audit, every page cleared the 95-point threshold in every
-category. The verifier still opened the individual results and found two
-accessibility problems that the aggregate score did not make obvious. A code
-comment had a 3.74:1 contrast ratio, below the 4.5:1 required by WCAG AA. Three
-controls had visible text that differed from their accessible name.
+In that audit, the comment had a contrast ratio of **3.74 to 1**. My target for ordinary text was at least 4.5 to 1. For the three controls, the name announced by assistive technology didn’t contain the visible label.
 
-One issue had zero weight in the score. The other only brought one page down to 96. Both passed the builder and the score, but showed up when the second session
-read the checks more carefully.
+One issue carried zero weight in the score. The other left a page at 96. We caught both because the second session inspected the individual audits.
 
-That is why I kept the second terminal. I read the agent's summary to understand
-what it tried to do, but I make the decision from the diff and the repeated checks.
+I now ask for the page, steps to reproduce and expected behavior with every finding. After a fix, I repeat the same steps. If the code changed during review, I check which revision I’m testing before I close the task.

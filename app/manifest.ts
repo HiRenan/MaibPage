@@ -1,13 +1,14 @@
 import type { MetadataRoute } from 'next';
 
+import messages from '@/messages/pt.json';
+
 // Web app manifest. theme/background = carvão quente (--background, hex do token
 // OKLCH). Ícones apontam pros routes gerados (icon.svg + apple-icon).
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'MAIB · Renan Mocelin',
     short_name: 'MAIB',
-    description:
-      'Renan Mocelin escreve sobre engenharia de IA, automação, Claude Code e os projetos que desenvolve na MAIB.',
+    description: messages.meta.description,
     start_url: '/',
     display: 'standalone',
     background_color: '#110f0d',

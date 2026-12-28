@@ -82,66 +82,95 @@ export function sortSkillGroups(groups: SkillGroup[]): SkillGroup[] {
 export const experience: ExperienceItem[] = [
   {
     start: '2026-04',
-    end: PRESENT,
+    end: '2026-12',
     role: { pt: 'Engenheiro de IA', en: 'AI Engineer' },
     company: 'Freedom.AI',
     org: 'freedom-ai',
     description: {
-      pt: 'Desenvolvo agentes conversacionais e autônomos, sistemas RAG e integrações com ferramentas e memória. Também trabalho com fine-tuning, MLOps, observabilidade e proteções contra alucinação e prompt injection.',
-      en: 'I build conversational and autonomous agents, RAG systems, and integrations with tools and memory. I also work with fine-tuning, MLOps, observability, and safeguards against hallucination and prompt injection.',
+      pt: 'Desenvolvi agentes conversacionais e sistemas que buscam trechos de documentos para fundamentar as respostas da IA. Integrei os agentes a ferramentas externas e acompanhei o tempo de resposta e o consumo de tokens com OpenTelemetry.',
+      en: 'I built conversational agents and retrieval systems that ground answers in relevant passages from documents. I connected agents to external tools and used OpenTelemetry to track response times and token usage.',
     },
-    stack: ['Python', 'FastAPI', 'Claude', 'RAG', 'PostgreSQL', 'Docker', 'AWS', 'MCP'],
+    stack: ['Python', 'FastAPI', 'LangChain', 'PostgreSQL', 'RAG', 'OpenTelemetry', 'MCP'],
   },
   {
     start: '2025-06',
     end: '2026-06',
-    role: { pt: 'Residência em IA', en: 'AI Residency' },
+    role: { pt: 'Engenheiro de IA residente', en: 'AI Engineering Resident' },
     company: 'SENAI/SC',
     org: 'senai',
     description: {
-      pt: 'Residência prática em IA, com estudos e projetos em machine learning, deep learning, aprendizado por reforço, visão computacional, IA generativa, big data, otimização, meta-heurísticas e IA embarcada.',
-      en: 'A hands-on AI residency with studies and projects in machine learning, deep learning, reinforcement learning, computer vision, generative AI, big data, optimization, metaheuristics, and embedded AI.',
+      pt: 'Desenvolvi a plataforma que avalia a maturidade das empresas em IA. Implementei o questionário adaptativo, o cálculo da nota e a integração com Claude para o relatório. O sistema entrou em produção. Também trabalhei com previsão de demanda e validação temporal de modelos.',
+      en: 'I built an AI readiness assessment for businesses, from the adaptive questionnaire and scoring rules to the Claude integration for the report. The platform went into production. I also worked on demand forecasting and time-based model validation.',
     },
-    stack: ['Python', 'Machine Learning', 'Deep Learning', 'Computer Vision', 'Generative AI'],
-    projects: ['Altona', 'Olsen'],
+    stack: ['TypeScript', 'Next.js', 'Amazon Bedrock', 'PostgreSQL', 'Python', 'MLflow'],
   },
   {
     start: '2022-03',
     end: '2025-06',
-    role: { pt: 'Analista de Suporte N2', en: 'Level 2 Support Analyst' },
+    role: { pt: 'Estágio e suporte de nível 2', en: 'Support Intern to Level 2 Support Analyst' },
     company: 'Paradigma Business Solutions',
     org: 'paradigma',
     description: {
-      pt: 'Comecei como estagiário e cheguei a analista N2. Investigava problemas direto no banco com T-SQL, triggers e procedures, cuidava de integrações XML e SOAP e enviava correções por pull request. Também ajudei a melhorar os processos e a documentação do suporte.',
-      en: 'I started as an intern and moved up to an N2 support role. I investigated product issues directly in the database with T-SQL, triggers, and procedures, maintained XML and SOAP integrations, and submitted fixes through pull requests. I also helped improve support processes and documentation.',
+      pt: 'Comecei como estagiário e passei a analista de suporte N2. Investigava incidentes com clientes e engenharia, rastreava erros em consultas e integrações e enviava correções de código. Também documentei procedimentos para quem entrava na equipe.',
+      en: 'I joined as an intern and progressed to Level 2 support. I worked with customers and engineers to trace incidents to database queries and integrations, submitted code fixes and wrote onboarding guides for the team.',
     },
-    stack: ['T-SQL', 'SQL', 'XML', 'SOAP'],
+    stack: ['T-SQL', 'XML', 'SOAP'],
   },
   {
-    // Cargo e descrição em RASCUNHO — validar com o Renan antes de publicar.
-    start: '2018',
-    end: '2021',
-    role: { pt: 'Analista Financeiro', en: 'Financial Analyst' },
+    start: '2018-08',
+    end: '2021-12',
+    role: {
+      pt: 'Aprendiz e assistente financeiro',
+      en: 'Finance Apprentice and Finance Assistant',
+    },
     company: 'Softplan',
     org: 'softplan',
     description: {
-      pt: 'Trabalhei com análises e rotinas financeiras. Foi meu primeiro contato por dentro com uma empresa de software, antes de migrar para tecnologia.',
-      en: 'I worked with financial analysis and day-to-day operations. It was my first inside look at a software company, before I moved into tech.',
+      pt: 'Programei pagamentos no Oracle para a empresa e suas afiliadas e preparei os lotes semanais para aprovação da gerência.',
+      en: 'I scheduled payments in Oracle for the company and its affiliates and prepared weekly batches for management approval.',
     },
-    stack: [],
+    stack: ['Oracle'],
   },
 ];
 
 export const education: EducationItem[] = [
   {
-    start: '2025-06',
-    end: '2026-06',
-    degree: { pt: 'Pós-graduação em IA Aplicada', en: 'Postgraduate Degree in Applied AI' },
+    start: '2025',
+    end: '2026',
+    degree: {
+      pt: 'Pós-graduação em Inteligência Artificial Aplicada',
+      en: 'Postgraduate Degree in Applied Artificial Intelligence',
+    },
+    institution: 'UniSENAI SC',
+  },
+  {
+    start: '2026',
+    end: '2026',
+    degree: {
+      pt: 'Global Innovation & International Collaboration Program',
+      en: 'Global Innovation & International Collaboration Program',
+    },
+    institution: 'Centro Universitário SENAI/SC',
+    description: {
+      pt: 'Extensão profissional de 195 horas em tecnologias emergentes, linguagens globais e interculturalidade profissional.',
+      en: 'A 195-hour program in emerging technologies, global languages and intercultural collaboration.',
+    },
+  },
+  {
+    start: '2025',
+    end: '2025',
+    degree: { pt: 'Bootcamp de Ciência de Dados e IA', en: 'Data Science and AI Bootcamp' },
     institution: 'SENAI/SC',
   },
   {
-    start: '2020-03',
-    end: '2024-06',
+    start: '2025',
+    end: '2025',
+    degree: { pt: 'AWS Academy Data Engineering', en: 'AWS Academy Data Engineering' },
+    institution: 'AWS Academy',
+  },
+  {
+    start: '2020',
+    end: '2024',
     degree: {
       pt: 'Bacharelado em Sistemas de Informação',
       en: "Bachelor's Degree in Information Systems",
@@ -155,36 +184,33 @@ export const awards: AwardItem[] = [
     year: '2026',
     event: 'ActInSpace',
     result: {
-      pt: 'Airbus Prize, prêmio especial da Airbus na final mundial, em Bordeaux, representando o Brasil.',
-      en: "Airbus Prize, Airbus's special award at the world final in Bordeaux, representing Brazil.",
+      pt: 'Com a equipe IGNITE, venci a etapa brasileira. Representamos o Brasil em Bordeaux, na França, e recebemos o Airbus Prize na final mundial.',
+      en: 'My team, IGNITE, won the Brazilian round. We represented Brazil at the world final in Bordeaux, France, where we received the Airbus Prize.',
     },
   },
   {
     year: '2025',
     event: 'AKCIT',
     result: {
-      pt: '2º lugar com um projeto de IA generativa.',
-      en: 'Second place with a generative AI project.',
+      pt: '2º lugar com o CortAI, que usa texto, áudio e imagem para encontrar destaques em vídeos e gerar clipes curtos.',
+      en: 'Second place with CortAI, which uses text, audio and images to find highlights in videos and turn them into short clips.',
     },
   },
 ];
 
 export const skills: SkillGroup[] = [
-  { category: 'frameworks', skills: ['FastAPI', 'React', 'Node.js'] },
-  { category: 'languages', skills: ['Python', 'JavaScript', 'SQL'] },
-  { category: 'tools', skills: ['Claude Code', 'Codex', 'OpenAI', 'MCP', 'Docker', 'Git'] },
+  {
+    category: 'frameworks',
+    skills: ['FastAPI', 'LangChain', 'Pydantic', 'Next.js', 'React', 'Node.js'],
+  },
+  { category: 'languages', skills: ['Python', 'TypeScript', 'SQL', 'JavaScript'] },
+  {
+    category: 'tools',
+    skills: ['Claude Code', 'Codex', 'Orca', 'Git', 'pytest', 'OpenTelemetry', 'MLflow'],
+  },
   {
     category: 'ai-ml',
-    skills: [
-      'Deterministic LLM Programming',
-      'RAG',
-      'Machine Learning',
-      'Deep Learning',
-      'Computer Vision',
-      'Generative AI',
-      'Fine-tuning',
-      'MLOps',
-    ],
+    skills: ['Claude', 'RAG', 'MCP', 'Embeddings', 'LLM evaluation', 'scikit-learn'],
   },
-  { category: 'infra', skills: ['AWS', 'Bedrock', 'PostgreSQL'] },
+  { category: 'infra', skills: ['AWS', 'Amazon Bedrock', 'PostgreSQL', 'Docker', 'Supabase'] },
 ];

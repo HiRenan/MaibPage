@@ -6,8 +6,9 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { BlogList } from '@/components/blog/blog-list';
 import { Container } from '@/components/ui/container';
 import { routing } from '@/i18n/routing';
+import { formatDate } from '@/lib/dates';
 import { getAllPosts, getAllTags } from '@/lib/posts';
-import { hreflangAlternates, ogImagePath } from '@/lib/seo';
+import { ogImagePath, openGraphBase, pageAlternates } from '@/lib/seo';
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -25,17 +26,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: t('metaTitle'),
     description: t('description'),
-    alternates: {
-      canonical: `/${locale}/blog`,
-      languages: hreflangAlternates((l) => `/${l}/blog`),
-    },
+    alternates: pageAlternates(locale, (l) => `/${l}/blog`),
     openGraph: {
+      ...openGraphBase(locale),
       type: 'website',
       url: `/${locale}/blog`,
       images: [{ url: ogImagePath(ogTitle), width: 1200, height: 630, alt: ogTitle }],
     },
     twitter: { card: 'summary_large_image' },
-    // TODO(RSS): sem <link rel="alternate" type="application/rss+xml"> até a fase do feed (/api/rss).
   };
 }
 
@@ -45,7 +43,10 @@ export default async function BlogIndexPage({ params }: Props) {
   setRequestLocale(locale);
 
   const posts = getAllPosts(locale);
-  const tags = getAllTags(locale);
+  // Filtro só com tag que junta posts: a de um post só já aparece no próprio card.
+  const tags = getAllTags(locale).filter(
+    (tag) => posts.filter((post) => post.tags.includes(tag)).length > 1,
+  );
   const t = await getTranslations();
 
   // Só o serializável cruza a fronteira RSC -> client (sem lang/fallback).
@@ -54,17 +55,18 @@ export default async function BlogIndexPage({ params }: Props) {
     title: post.title,
     description: post.description,
     date: post.date,
+    dateLabel: formatDate(post.date, locale, { year: false }),
     tags: post.tags,
     readingTime: post.readingTime,
   }));
 
   return (
-    <Container size="sm" className="py-16 sm:py-24">
+    <Container size="sm" className="py-20 sm:py-28">
       <header>
         <h1 className="enter-rise text-foreground text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
           {t('nav.blog')}
         </h1>
-        <p className="enter-rise enter-rise-2 text-muted-foreground mt-5 text-lg text-pretty">
+        <p className="enter-rise enter-rise-2 text-muted-foreground mt-4 text-lg text-pretty">
           {t('blog.description')}
         </p>
       </header>

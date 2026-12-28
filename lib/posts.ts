@@ -18,13 +18,19 @@ const POST_FILENAME = /^(?<slug>[a-z0-9]+(?:-[a-z0-9]+)*)\.(?<lang>[a-z]{2})\.md
 // Frontmatter de todo post. Inválido = erro que quebra o build (invariante).
 // `date` aceita string ISO ou Date (YAML desserializa data sem aspas como Date).
 // `fallback: true` documenta, explicitamente, uma assimetria pt/en intencional.
-export const frontmatterSchema = z.object({
-  title: z.string().min(1),
-  description: z.string().min(1),
-  date: z.coerce.date(),
-  tags: z.array(z.string()).default([]),
-  fallback: z.boolean().default(false),
-});
+export const frontmatterSchema = z
+  .object({
+    title: z.string().min(1),
+    description: z.string().min(1),
+    date: z.coerce.date(),
+    updated: z.coerce.date().optional(),
+    tags: z.array(z.string()).default([]),
+    fallback: z.boolean().default(false),
+  })
+  .refine(({ date, updated }) => !updated || updated >= date, {
+    path: ['updated'],
+    message: 'A revisão não pode ser anterior à publicação.',
+  });
 
 export type Frontmatter = z.infer<typeof frontmatterSchema>;
 
@@ -34,6 +40,7 @@ export type Post = {
   title: string;
   description: string;
   date: string; // 'YYYY-MM-DD'
+  updated?: string; // última revisão editorial, sem alterar a ordem de publicação
   tags: string[];
   fallback: boolean;
   readingTime: number; // minutos, ~200 palavras/min, mínimo 1
@@ -92,13 +99,14 @@ export function buildPostIndex(files: RawPost[]): Post[] {
     if (!parsed.success) {
       throw new Error(`Frontmatter inválido em "${filename}": ${parsed.error.message}`);
     }
-    const { title, description, date, tags, fallback } = parsed.data;
+    const { title, description, date, updated, tags, fallback } = parsed.data;
     return {
       slug,
       lang,
       title,
       description,
       date: toIsoDate(date),
+      ...(updated && { updated: toIsoDate(updated) }),
       tags,
       fallback,
       readingTime: computeReadingTime(file.content),

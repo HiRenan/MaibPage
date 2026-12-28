@@ -1,33 +1,33 @@
 ---
 title: 'First commit'
-description: 'What I want to document here and how each post is published from the repository.'
+description: 'A short guide to my AI engineering notes and how I keep the Portuguese and English editions in sync.'
 date: '2026-06-21'
+updated: '2026-12-26'
 tags: ['meta', 'build-in-public']
 ---
 
-This is the first post on the blog. I built the site to bring my work together and
-document what I learn while building MAIB. Since I write about AI engineering, I
-wanted the implementation itself to be open and easy to inspect.
+I made the first commit to this blog in June with a simple idea. I wanted to explain an engineering decision and put the code close enough for someone to disagree with me.
+
+If you’re new here, pick a question.
 
 ## What I will publish
 
-I will write about Claude Code, deterministic LLM programming, architecture, and
-the problems that show up during development. The goal is to publish what I have
-actually used, including failed attempts and decisions that changed along the way.
+- [How do you keep an AI writer from changing a vote count?](/blog/mandatometro) In Mandatômetro, the model drafts the story and the application supplies the figures.
+- [How do you give two companies the same score for the same answers?](/blog/scoring) During my residency at SENAI, I separated scoring from written analysis.
+- [What changed when I started coordinating agents in Orca?](/blog/ai-as-po) I shared my workflow, slides from a talk at UFSC and the changes I made afterwards.
+
+These projects have something in common. A convincing result can still be wrong. Whenever I can, I include a check you can run yourself.
 
 ## How posts are published
 
-Every post is an MDX file in the repository. The frontmatter goes through a schema
-during the build; if a field is invalid, the build fails. `lib/posts.ts` reads,
-validates, and sorts the posts:
+Take this post. Each article lives in two MDX files with the same base name. One ends in `.pt.mdx` and the other in `.en.mdx`. That base name also determines the address, so I can improve a title without breaking a link I’ve already shared.
 
 ```ts
 import { getAllPosts } from '@/lib/posts';
 
-const posts = getAllPosts('en'); // sorted by date, validated
+const posts = getAllPosts('en');
 ```
 
-The pipeline also applies syntax highlighting and keeps the text at a comfortable
-reading width. All of the site's code is open in the
-[repository](https://github.com/HiRenan/MaibPage). When a decision from this
-project turns into a useful lesson, it becomes a post.
+Before building the list, the [indexing code](https://github.com/HiRenan/MaibPage/blob/develop/lib/posts.ts) validates the title, description and date. A missing translation stops the build and identifies the missing language unless I’ve explicitly marked an exception.
+
+Then comes the more interesting check. Open any article and switch languages in the header. You should still be reading the same story.
