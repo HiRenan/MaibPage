@@ -46,6 +46,11 @@
   --primary-foreground: oklch(0.18 0.022 60);
   --ring: oklch(0.7 0.142 58);
 
+  /* Cores da logo (components/maib-logo.tsx), as mesmas do kit da marca: #e8792a e
+     #f1ebdf. Só a logo usa; o sinal da interface continua sendo o --primary. */
+  --logo-orange: oklch(0.6909 0.1621 51.1);
+  --logo-cream: oklch(0.9415 0.0172 84.6);
+
   /* Destrutivo — raro, vermelho quente compatível.
      L 0.585 -> 0.52: contraste AA com destructive-foreground (>= 4.5:1; era 4.06). */
   --destructive: oklch(0.52 0.17 25);

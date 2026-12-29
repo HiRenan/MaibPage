@@ -70,7 +70,8 @@ cor literal fora de `globals.css`.)_
 
 ### Primary
 
-- **Sinal Ember** (`[a resolver na implementação — OKLCH, família quente: ember/âmbar/cobre]`): links, foco, estado ativo, item selecionado na ⌘+K. Fora desses usos, o único ember é o monograma M do header (o mesmo M do favicon e do card OG). Restrito a ≤10% de qualquer tela. Nunca roxo, nunca azul-elétrico, nunca neon.
+- **Sinal Ember** (`[a resolver na implementação — OKLCH, família quente: ember/âmbar/cobre]`): links, foco, estado ativo, item selecionado na ⌘+K. Fora desses usos, o único laranja é o da logo no header (a mesma do card OG; o favicon e o apple-icon levam só o símbolo). Restrito a ≤10% de qualquer tela. Nunca roxo, nunca azul-elétrico, nunca neon.
+- **Cores da logo** (`--logo-orange`, `--logo-cream`): só a logo usa. O laranja dela é um pouco mais vermelho que o Sinal Ember e não entra na interface. O desenho mora em `components/maib-logo.tsx`: 120px de largura no mínimo, sempre piscando, nunca com "MAIB" escrito em outra fonte ao lado.
 
 ### Neutral
 
@@ -179,7 +180,7 @@ fica à esquerda e o ano à direita, na mesma linha de base, e o texto corre na 
 inteira. Na home, o primeiro `featured` dos dados abre como manchete e os outros viram
 chamadas em duas colunas que levam à âncora na `/projects`. Sem card e sem moldura.
 
-**Header.** Do `md` pra cima, grid `1fr auto 1fr`: monograma e wordmark à esquerda,
+**Header.** Do `md` pra cima, grid `1fr auto 1fr`: a logo completa à esquerda,
 nav no eixo da página (o mesmo da coluna), idioma e ⌘+K à direita. Os controles
 não encolhem (`w-max`): se faltar espaço, a nav sai uns px do eixo antes de qualquer
 rótulo quebrar. No mobile a nav desce pra segunda linha, sem hambúrguer.

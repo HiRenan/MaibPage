@@ -3,9 +3,11 @@ import { join } from 'node:path';
 
 import { ImageResponse } from 'next/og';
 
+import { LOGO_HEX, MaibLogo } from '@/components/maib-logo';
+
 // Open Graph social card 1200x630 gerado em runtime. UM template; ?title= e
 // ?kicker= viram o card de cada página. "A Oficina Noturna" em miniatura: carvão
-// quente, sinal ember <=10% (monograma + 1 ponto), mono pra sinalizar, grotesca
+// quente, sinal ember <=10% (logo + 1 ponto), mono pra sinalizar, grotesca
 // (Chivo) pra ler. Sem glow, sem neon. Mesmos hexes dos tokens OKLCH do design
 // system (globals.css) — reuso, jamais cor literal nova.
 //
@@ -13,14 +15,14 @@ import { ImageResponse } from 'next/og';
 export const runtime = 'nodejs';
 
 // Hexes herdados dos tokens OKLCH (globals.css). Conferidos por conversão
-// OKLCH->sRGB: --background e --primary batem com #110f0d / #df8537 (apple-icon).
+// OKLCH->sRGB: --background e --primary batem com #110f0d / #df8537.
 const CARVAO = '#110f0d'; // --background  oklch(0.17  0.006 70)
 const LIFT = '#191714'; // --card        oklch(0.205 0.007 70) — lift tonal
 const PAPEL = '#e8e4dc'; // --foreground  oklch(0.92  0.012 85)
 const MUTED = '#aaa49c'; // --muted-fg    oklch(0.722 0.014 75)
 const BORDA = '#35322e'; // --border      oklch(0.32  0.008 72)
 const MARCA = '#67625d'; // --mark        oklch(0.5   0.01  72) — marcas de registro
-const EMBER = '#df8537'; // --primary     oklch(0.7   0.142 58) — o único sinal
+const EMBER = '#df8537'; // --primary     oklch(0.7   0.142 58) — o ponto do kicker
 
 // Carrega a fonte do bundle co-localizado. Falha vira null -> ImageResponse usa a
 // fonte default (fallback aceitável pra v1, conforme contrato).
@@ -97,31 +99,8 @@ export function GET(req: Request): ImageResponse {
       <div style={tick('bl')} />
       <div style={tick('br')} />
 
-      {/* Lockup: monograma ember (path reusado do apple-icon) + wordmark mono */}
-      <div style={{ display: 'flex', alignItems: 'center' }}>
-        <svg width="60" height="60" viewBox="0 0 32 32">
-          <path
-            d="M8 24 L8 8 L16 17 L24 8 L24 24"
-            fill="none"
-            stroke={EMBER}
-            strokeWidth="3"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-        <div
-          style={{
-            marginLeft: 20,
-            fontFamily: 'Martian Mono',
-            fontWeight: 500,
-            fontSize: 27,
-            letterSpacing: '0.3em',
-            color: PAPEL,
-          }}
-        >
-          MAIB
-        </div>
-      </div>
+      {/* A logo completa, a mesma do topo do site. */}
+      <MaibLogo width={218} height={60} colors={LOGO_HEX} />
 
       {/* Payload centrado no vão: kicker (eyebrow mono) + título dominante */}
       <div style={{ display: 'flex', flex: 1, flexDirection: 'column', justifyContent: 'center' }}>
