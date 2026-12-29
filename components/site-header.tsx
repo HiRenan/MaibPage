@@ -1,8 +1,8 @@
 import { getLocale, getTranslations } from 'next-intl/server';
 
 import { CommandMenu } from '@/components/command-menu';
-import { MaibMonogram } from '@/components/icons';
 import { LocaleSwitcher } from '@/components/LocaleSwitcher';
+import { MaibLogo } from '@/components/maib-logo';
 import { NavLinks } from '@/components/nav-links';
 import { Container } from '@/components/ui/container';
 import { DashedDivider } from '@/components/ui/dashed-divider';
@@ -33,18 +33,19 @@ export async function SiteHeader() {
     <header className="border-border border-b border-dashed">
       <Container
         size="lg"
-        className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-4 md:grid md:h-16 md:grid-cols-[1fr_auto_1fr] md:py-0"
+        className="flex flex-wrap items-center justify-between gap-x-2 gap-y-3 py-4 md:grid md:h-16 md:grid-cols-[1fr_auto_1fr] md:gap-x-6 md:py-0"
       >
-        {/* Lockup do card OG: monograma ember + wordmark mono. Fora de link, foco e
-            estado ativo, é o único ember da página (Regra do Mono Quente: a cor
-            aponta a marca). */}
+        {/* A logo completa, com o nome desenhado. Fora de link, foco e estado ativo, é o
+            único laranja da página (Regra do Mono Quente: a cor aponta a marca). O
+            -my-px deixa os 33px caberem na linha de 32px do mobile sem crescer o topo, e o
+            gap-x-2 segura os controles ao lado da logo em 320px com texto espaçado (WCAG
+            1.4.12). */}
         <Link
           href="/"
           aria-label={`MAIB · ${t('nav.home')}`}
-          className="text-foreground hover:text-primary duration-base ease-out-expo order-1 inline-flex items-center gap-2 font-mono text-base font-semibold tracking-[0.15em] uppercase transition-colors md:justify-self-start"
+          className="duration-base ease-out-expo order-1 inline-flex items-center transition-opacity hover:opacity-80 md:justify-self-start"
         >
-          <MaibMonogram className="text-primary -ml-1.5 size-7" />
-          MAIB
+          <MaibLogo className="-my-px h-8.25 w-auto md:h-9" />
         </Link>
 
         <nav aria-label={t('a11y.mainNav')} className="order-3 w-full md:order-2 md:w-auto">
